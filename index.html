@@ -1,0 +1,3099 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>给奶油宝宝的专用食谱选择站！</title>
+  <style>
+    :root {
+      --bg: #fffaf0;
+      --bg-soft: #f4f8ea;
+      --card: rgba(255, 255, 255, 0.86);
+      --text: #27332b;
+      --muted: #687367;
+      --line: rgba(75, 93, 70, 0.14);
+      --green: #5f8d58;
+      --green-dark: #3f6940;
+      --mint: #dcebd4;
+      --orange: #f19a4a;
+      --orange-dark: #c96f24;
+      --cream: #fff3d8;
+      --rose: #e67668;
+      --shadow: 0 12px 28px rgba(59, 76, 55, 0.11);
+      --shadow-soft: 0 6px 16px rgba(59, 76, 55, 0.08);
+      --radius: 20px;
+      --radius-sm: 14px;
+      --max: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      font-family: "Inter", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(255, 219, 153, 0.48), transparent 34%),
+        radial-gradient(circle at 85% 6%, rgba(190, 222, 174, 0.48), transparent 30%),
+        linear-gradient(145deg, #fffaf0 0%, #f6faee 52%, #fff4df 100%);
+      letter-spacing: 0;
+      overflow-x: hidden;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    body.modal-open .site-footer {
+      visibility: hidden;
+    }
+
+    .bunny-background {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .bunny-background::before,
+    .bunny-background::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      opacity: 0.42;
+      pointer-events: none;
+    }
+
+    .bunny-background::before {
+      width: 220px;
+      height: 220px;
+      left: min(7vw, 84px);
+      top: 420px;
+      background:
+        radial-gradient(circle at 48% 23%, rgba(241, 154, 74, 0.18) 0 13px, transparent 14px),
+        radial-gradient(circle at 33% 47%, rgba(95, 141, 88, 0.14) 0 16px, transparent 17px),
+        radial-gradient(circle at 63% 47%, rgba(95, 141, 88, 0.14) 0 16px, transparent 17px),
+        radial-gradient(circle at 49% 65%, rgba(95, 141, 88, 0.14) 0 22px, transparent 23px);
+    }
+
+    .bunny-background::after {
+      width: 160px;
+      height: 160px;
+      right: 5vw;
+      top: 660px;
+      background:
+        radial-gradient(ellipse at 42% 35%, rgba(241, 154, 74, 0.18) 0 10px, transparent 11px),
+        radial-gradient(ellipse at 58% 35%, rgba(241, 154, 74, 0.18) 0 10px, transparent 11px),
+        radial-gradient(circle at 50% 56%, rgba(95, 141, 88, 0.12) 0 28px, transparent 29px);
+    }
+
+    .bunny-float {
+      position: absolute;
+      width: var(--bunny-size, 118px);
+      left: var(--bunny-left);
+      top: var(--bunny-top);
+      opacity: var(--bunny-opacity, 0.2);
+      transform: rotate(var(--bunny-rotate, 0deg));
+      user-select: none;
+    }
+
+    .bunny-float.is-large {
+      --bunny-size: 180px;
+      --bunny-opacity: 0.17;
+    }
+
+    .bunny-float.is-soft {
+      --bunny-opacity: 0.12;
+    }
+
+    .site-header,
+    main,
+    .site-footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    button {
+      border: 0;
+      cursor: pointer;
+    }
+
+    .page-shell {
+      width: min(var(--max), calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .site-header {
+      padding: 34px 0 22px;
+    }
+
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      max-width: min(720px, 100%);
+    }
+
+    .brand-mark {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 15px;
+      color: #fff;
+      font-size: 24px;
+      background: linear-gradient(145deg, var(--green), var(--orange));
+      box-shadow: 0 12px 26px rgba(95, 141, 88, 0.22);
+    }
+
+    .brand-title {
+      margin: 0;
+      color: #3f6940;
+      font-family: "Comic Sans MS", "YouYuan", "幼圆", "Microsoft YaHei", cursive, sans-serif;
+      font-size: clamp(20px, 2.55vw, 31px);
+      font-weight: 900;
+      line-height: 1.12;
+      text-shadow: 0 3px 0 rgba(255, 229, 182, 0.78);
+      text-wrap: balance;
+    }
+
+    .date-pill {
+      flex: 0 0 auto;
+      padding: 10px 14px;
+      color: var(--green-dark);
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      box-shadow: var(--shadow-soft);
+      white-space: nowrap;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(300px, 0.9fr);
+      gap: 24px;
+      align-items: stretch;
+      margin-bottom: 28px;
+    }
+
+    .hero-copy,
+    .summary-panel,
+    .filter-panel,
+    .favorites-panel {
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.74);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-copy {
+      padding: clamp(26px, 5vw, 48px);
+      border-radius: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-copy::after {
+      content: "";
+      position: absolute;
+      inset: auto -70px -120px auto;
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle, rgba(241, 154, 74, 0.22), transparent 64%);
+      pointer-events: none;
+    }
+
+    .hero-copy::before {
+      content: "🐰";
+      position: absolute;
+      right: 28px;
+      top: 24px;
+      font-size: 42px;
+      transform: rotate(8deg);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      color: var(--orange-dark);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .hero h2 {
+      max-width: 720px;
+      margin: 0;
+      font-size: clamp(30px, 4.2vw, 45px);
+      line-height: 1.02;
+      letter-spacing: 0;
+    }
+
+    .hero p {
+      max-width: 620px;
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: clamp(16px, 2vw, 19px);
+      line-height: 1.75;
+    }
+
+    .care-panel {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 24px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: rgba(255, 250, 240, 0.72);
+      position: relative;
+      z-index: 1;
+    }
+
+    .care-field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .care-field label {
+      color: var(--orange-dark);
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .care-field select {
+      width: 100%;
+      min-height: 50px;
+      padding: 12px 38px 12px 13px;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      outline: 0;
+      font-size: 14px;
+      line-height: 1.35;
+      text-overflow: ellipsis;
+      transition: border 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .care-field select:focus {
+      border-color: rgba(241, 154, 74, 0.55);
+      box-shadow: 0 0 0 4px rgba(241, 154, 74, 0.12);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .bunny-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+      padding: 9px 12px;
+      color: #7a5b35;
+      background: rgba(255, 243, 216, 0.78);
+      border: 1px dashed rgba(241, 154, 74, 0.36);
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      color: var(--text);
+      background: #fff;
+      border: 1px solid var(--line);
+      box-shadow: 0 8px 18px rgba(59, 76, 55, 0.08);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+      user-select: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(59, 76, 55, 0.12);
+    }
+
+    .btn:active {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    .btn-primary {
+      color: #fff;
+      background: linear-gradient(135deg, var(--green), var(--orange));
+      border-color: transparent;
+      box-shadow: 0 10px 22px rgba(95, 141, 88, 0.18);
+    }
+
+    .btn-danger {
+      color: #8d3027;
+      background: #fff1ed;
+      border-color: rgba(230, 118, 104, 0.2);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.6);
+    }
+
+    .summary-panel {
+      padding: 24px;
+      border-radius: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 100%;
+    }
+
+    .panel-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .panel-title h3,
+    .section-title h3 {
+      margin: 0;
+      font-size: 22px;
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 7px rgba(95, 141, 88, 0.14);
+    }
+
+    .nutrition-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .nutrition-item {
+      padding: 16px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgba(255, 246, 224, 0.9), rgba(239, 249, 234, 0.9));
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+
+    .nutrition-item span {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    .nutrition-item strong {
+      font-size: 26px;
+      line-height: 1;
+    }
+
+    .section {
+      margin: 28px 0;
+      content-visibility: auto;
+      contain-intrinsic-size: 1px 520px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .section-title p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .daily-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .recipe-card,
+    .daily-card,
+    .empty-state {
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.84);
+      box-shadow: var(--shadow-soft);
+      border-radius: var(--radius);
+    }
+
+    .daily-card {
+      min-height: 260px;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .daily-card::after {
+      content: "♡ 🐇";
+      position: absolute;
+      right: 16px;
+      bottom: 14px;
+      color: rgba(95, 141, 88, 0.18);
+      font-size: 28px;
+      pointer-events: none;
+    }
+
+    .daily-card:hover,
+    .recipe-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+
+    .daily-card.is-updating {
+      animation: recipePop 0.28s ease both;
+    }
+
+    .meal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      color: var(--green-dark);
+      background: var(--mint);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .daily-card h4,
+    .recipe-card h4 {
+      margin: 16px 0 8px;
+      font-size: 22px;
+      line-height: 1.2;
+    }
+
+    .daily-card p,
+    .recipe-card p {
+      color: var(--muted);
+      line-height: 1.65;
+      margin: 0;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    .meta-chip,
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 9px;
+      border-radius: 999px;
+      color: #526050;
+      background: rgba(244, 248, 234, 0.9);
+      border: 1px solid var(--line);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      display: inline-grid;
+      place-items: center;
+      border-radius: 50%;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid var(--line);
+      transition: transform 0.2s ease, color 0.2s ease, background 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      transform: translateY(-2px);
+      color: var(--rose);
+    }
+
+    .icon-btn.active {
+      color: #fff;
+      background: var(--rose);
+      animation: heartBeat 0.24s ease both;
+    }
+
+    .filter-panel {
+      padding: 20px;
+      border-radius: 24px;
+    }
+
+    .filters {
+      display: grid;
+      grid-template-columns: 1.1fr repeat(4, minmax(130px, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .field label {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      min-height: 44px;
+      padding: 11px 12px;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      outline: 0;
+      transition: border 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: rgba(95, 141, 88, 0.55);
+      box-shadow: 0 0 0 4px rgba(95, 141, 88, 0.12);
+    }
+
+    .list-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin: 16px 2px;
+      color: var(--muted);
+    }
+
+    .recipe-launch-panel {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 22px;
+      border-radius: 24px;
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.74);
+      box-shadow: var(--shadow);
+    }
+
+    .recipe-launch-panel p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .recipe-library-overlay {
+      align-items: stretch;
+      margin: 0;
+      padding: 18px;
+    }
+
+    .recipe-library-modal {
+      width: min(1060px, 100%);
+      height: calc(100vh - 36px);
+      max-height: calc(100vh - 36px);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow: hidden;
+    }
+
+    .recipe-library-modal .modal-head {
+      align-items: flex-start;
+      margin-bottom: 0;
+    }
+
+    .recipe-library-title h3 {
+      margin: 0;
+      font-size: clamp(24px, 3vw, 32px);
+    }
+
+    .recipe-library-title p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .recipe-library-modal .filter-panel {
+      padding: 12px;
+      border-radius: 18px;
+      box-shadow: none;
+    }
+
+    .recipe-library-modal .filters {
+      grid-template-columns: minmax(0, 2fr) repeat(4, minmax(0, 1fr));
+    }
+
+    .recipe-library-modal .filters .field:first-child {
+      grid-column: auto;
+    }
+
+    .recipe-library-modal .filter-panel,
+    .recipe-library-modal .list-toolbar {
+      flex: 0 0 auto;
+    }
+
+    .recipe-library-modal .list-toolbar {
+      margin: 0;
+      padding: 0 2px;
+    }
+
+    .recipe-library-modal .recipe-grid {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow: auto;
+      padding: 2px 4px 8px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-content: start;
+      contain: layout paint;
+      gap: 14px;
+    }
+
+    .recipe-library-modal .recipe-card {
+      padding: 16px;
+      border-radius: 18px;
+      min-height: 260px;
+      height: auto;
+      min-width: 0;
+    }
+
+    .recipe-library-modal .recipe-card > * {
+      flex-shrink: 0;
+    }
+
+    .recipe-library-modal .recipe-card h4 {
+      font-size: 19px;
+      margin: 12px 0 7px;
+      display: block;
+      overflow: hidden;
+      max-height: 46px;
+    }
+
+    .recipe-library-modal .recipe-card p {
+      display: block;
+      overflow: hidden;
+      max-height: 44px;
+    }
+
+    .recipe-library-modal .recipe-card .ingredients {
+      font-size: 13px;
+      display: block;
+      overflow: hidden;
+      max-height: 40px;
+    }
+
+    .recipe-library-modal .recipe-card .meta-row {
+      margin: 10px 0 0;
+      gap: 6px;
+    }
+
+    .recipe-library-modal .recipe-card .main-meta-row .meta-chip:nth-child(3) {
+      display: none;
+    }
+
+    .recipe-library-modal .recipe-card .tag-row {
+      max-height: 30px;
+      overflow: hidden;
+    }
+
+    .recipe-library-modal .recipe-card .ingredients,
+    .recipe-library-modal .recipe-card .nutrition-row,
+    .recipe-library-modal .recipe-card .tag-row {
+      display: none;
+    }
+
+    .recipe-library-modal .recipe-card .card-actions {
+      margin-top: 8px;
+      padding-top: 8px;
+    }
+
+    .library-more-row {
+      display: flex;
+      justify-content: center;
+      flex: 0 0 auto;
+      position: sticky;
+      bottom: 0;
+      z-index: 4;
+      margin: 0 -4px -8px;
+      padding: 14px 4px 10px;
+      background: #fffdf7;
+      border-top: 1px solid rgba(75, 93, 70, 0.08);
+    }
+
+    .recipe-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .recipe-card {
+      padding: 18px;
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    .recipe-card.is-entering {
+      animation: fadeUp 0.22s ease both;
+    }
+
+    .recipe-card .ingredients {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .recipe-card .card-actions {
+      margin-top: auto;
+      padding-top: 14px;
+    }
+
+    .favorites-panel {
+      padding: 20px;
+      border-radius: 24px;
+    }
+
+    .favorite-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .favorite-mini {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--line);
+    }
+
+    .rabbit-sprinkle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--green-dark);
+      font-weight: 800;
+    }
+
+    .favorite-mini strong {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .favorite-mini span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .empty-state {
+      padding: 32px 20px;
+      text-align: center;
+      color: var(--muted);
+      grid-column: 1 / -1;
+    }
+
+    .empty-state strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--text);
+      font-size: 18px;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      z-index: 40;
+      transform: translateX(-50%) translateY(120%);
+      padding: 12px 16px;
+      color: #fff;
+      background: rgba(39, 51, 43, 0.92);
+      border-radius: 999px;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: rgba(39, 51, 43, 0.42);
+      content-visibility: visible;
+      contain-intrinsic-size: auto;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.22s ease, visibility 0.22s ease;
+    }
+
+    .modal-overlay.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal {
+      width: min(760px, 100%);
+      max-height: min(82vh, 760px);
+      overflow: auto;
+      padding: 24px;
+      border-radius: 26px;
+      background: #fffdf7;
+      box-shadow: 0 18px 48px rgba(28, 40, 30, 0.22);
+      transform: translateY(18px) scale(0.96);
+      transition: transform 0.22s ease;
+    }
+
+    .modal-overlay.show .modal {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal.recipe-library-modal {
+      height: calc(100vh - 36px);
+      max-height: calc(100vh - 36px);
+    }
+
+    .care-modal {
+      width: min(430px, 100%);
+      text-align: center;
+      overflow: visible;
+      background:
+        radial-gradient(circle at 25% 12%, rgba(255, 219, 153, 0.5), transparent 34%),
+        linear-gradient(145deg, #fffdf7, #fff2e5);
+    }
+
+    .care-modal .brand-mark {
+      margin: -4px auto 12px;
+      width: 58px;
+      height: 58px;
+      font-size: 28px;
+    }
+
+    .care-modal h3 {
+      margin: 0 0 12px;
+      color: #3f6940;
+      font-family: "Comic Sans MS", "YouYuan", "幼圆", "Microsoft YaHei", cursive, sans-serif;
+      font-size: 24px;
+      line-height: 1.3;
+    }
+
+    .care-modal p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .modal h3 {
+      margin: 8px 0 0;
+      font-size: clamp(24px, 4vw, 34px);
+    }
+
+    .recipe-hero-image {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      margin: 8px 0 18px;
+      border-radius: 22px;
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+      border: 1px solid rgba(255, 255, 255, 0.82);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .recipe-hero-image::after {
+      content: "🐰 给小布布看的专属菜图";
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      padding: 7px 10px;
+      color: #3f6940;
+      background: rgba(255, 253, 247, 0.82);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .modal-section {
+      padding: 16px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .modal-section h4 {
+      margin: 0 0 10px;
+      font-size: 17px;
+    }
+
+    .modal-section ul,
+    .modal-section ol {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .site-footer {
+      padding: 30px 0 42px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .loading-mask {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(145deg, #fffaf0, #edf6e7);
+      animation: loaderOut 0.28s ease 0.55s both;
+      pointer-events: none;
+    }
+
+    .loader-card {
+      display: grid;
+      place-items: center;
+      gap: 14px;
+      color: var(--green-dark);
+      font-weight: 800;
+      animation: fadeUp 0.24s ease both;
+    }
+
+    .loader-ring {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 5px solid rgba(95, 141, 88, 0.18);
+      border-top-color: var(--orange);
+      animation: spin 0.9s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes loaderOut {
+      to { opacity: 0; visibility: hidden; }
+    }
+
+    @keyframes recipePop {
+      0% { opacity: 0.4; transform: translateY(8px) scale(0.98); }
+      60% { opacity: 1; transform: translateY(-3px) scale(1.01); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      45% { transform: scale(1.16); }
+    }
+
+    @keyframes bunnyFloat {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(var(--bunny-rotate, 0deg)); }
+      45% { transform: translate3d(10px, -18px, 0) rotate(calc(var(--bunny-rotate, 0deg) + 4deg)); }
+      70% { transform: translate3d(-8px, -8px, 0) rotate(calc(var(--bunny-rotate, 0deg) - 2deg)); }
+    }
+
+    @keyframes pawDrift {
+      0%, 100% { transform: translateY(0) rotate(-8deg); }
+      50% { transform: translateY(-22px) rotate(4deg); }
+    }
+
+    @media (max-width: 980px) {
+      .hero,
+      .daily-grid,
+      .recipe-grid,
+      .favorite-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .hero-copy {
+        grid-column: 1 / -1;
+      }
+
+      .filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .care-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .bunny-float {
+        width: calc(var(--bunny-size, 118px) * 0.78);
+      }
+
+      .recipe-library-modal .filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .recipe-library-modal .recipe-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .page-shell {
+        width: min(100% - 28px, var(--max));
+      }
+
+      .nav-row,
+      .section-title,
+      .list-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .date-pill {
+        white-space: normal;
+      }
+
+      .hero,
+      .daily-grid,
+      .recipe-grid,
+      .favorite-list,
+      .filters,
+      .nutrition-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-copy,
+      .summary-panel,
+      .filter-panel,
+      .favorites-panel {
+        border-radius: 22px;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+
+      .recipe-launch-panel {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .care-field select {
+        font-size: 15px;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .card-actions .btn {
+        width: auto;
+        flex: 1;
+      }
+
+      .modal-overlay {
+        padding: 14px;
+        align-items: end;
+      }
+
+      .modal {
+        max-height: 88vh;
+        border-radius: 22px 22px 0 0;
+      }
+
+      .recipe-library-overlay {
+        padding: 14px;
+      }
+
+      .recipe-library-modal {
+        height: 88vh;
+        max-height: 88vh;
+        gap: 10px;
+      }
+
+      .recipe-library-modal .filters,
+      .recipe-library-modal .recipe-grid,
+      .recipe-library-modal .filters .field:first-child {
+        grid-column: auto;
+      }
+
+      .recipe-library-title p {
+        display: none;
+      }
+
+      .recipe-library-modal .filter-panel {
+        padding: 10px;
+      }
+
+      .recipe-library-modal .filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .recipe-library-modal .filters .field:first-child {
+        grid-column: 1 / -1;
+      }
+
+      .recipe-library-modal .recipe-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-copy,
+      .summary-panel,
+      .filter-panel,
+      .favorites-panel,
+      .recipe-launch-panel,
+      .recipe-card,
+      .daily-card,
+      .modal {
+        box-shadow: 0 4px 12px rgba(59, 76, 55, 0.08);
+      }
+
+      .daily-card:hover,
+      .recipe-card:hover,
+      .btn:hover,
+      .icon-btn:hover {
+        transform: none;
+      }
+
+      .bunny-background::before,
+      .bunny-background::after,
+      .bunny-float:nth-child(n+4) {
+        display: none;
+      }
+
+      .bunny-float {
+        opacity: 0.1;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bunny-background" aria-hidden="true">
+    <img class="bunny-float is-large" src="assets/characters/shuya-bunny.png" alt="" style="--bunny-left:-42px;--bunny-top:120px;--bunny-rotate:-10deg;--bunny-speed:15s;">
+    <img class="bunny-float" src="assets/characters/shuya-bunny.png" alt="" style="--bunny-left:calc(100% - 120px);--bunny-top:190px;--bunny-rotate:10deg;--bunny-speed:13s;--bunny-delay:-3s;">
+    <img class="bunny-float is-soft" src="assets/characters/shuya-bunny.png" alt="" style="--bunny-left:8vw;--bunny-top:780px;--bunny-rotate:8deg;--bunny-speed:18s;--bunny-delay:-7s;">
+    <img class="bunny-float" src="assets/characters/shuya-bunny.png" alt="" style="--bunny-left:calc(100% - 190px);--bunny-top:1040px;--bunny-rotate:-7deg;--bunny-speed:16s;--bunny-delay:-5s;">
+    <img class="bunny-float is-soft" src="assets/characters/shuya-bunny.png" alt="" style="--bunny-left:46vw;--bunny-top:1380px;--bunny-rotate:5deg;--bunny-speed:19s;--bunny-delay:-9s;">
+  </div>
+
+  <div class="loading-mask" aria-hidden="true">
+    <div class="loader-card">
+      <div class="loader-ring"></div>
+      <div>正在准备今日灵感</div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="page-shell">
+      <div class="nav-row">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">🐰</div>
+          <div>
+            <h1 class="brand-title">给奶油宝宝的专用食谱选择站！</h1>
+            <div class="eyebrow">每日食谱选择网站</div>
+          </div>
+        </div>
+        <div class="date-pill" id="todayText">今天</div>
+      </div>
+
+      <section class="hero" aria-labelledby="heroTitle">
+        <div class="hero-copy">
+          <span class="eyebrow">给奶油宝宝的一点点认真照顾</span>
+          <h2 id="heroTitle">小布布辛苦啦~快来告诉我今天你想吃什么呀~？</h2>
+          <p>你看下边有三个选项，快选一下</p>
+          <div class="care-panel" aria-label="今日贴心选择">
+            <div class="care-field">
+              <label for="moodSelect">今天心情怎么样</label>
+              <select id="moodSelect">
+                <option value="any">都可以，想被好好照顾</option>
+                <option value="tired">有点累，想省心暖胃</option>
+                <option value="happy">心情不错，想吃得明亮一点</option>
+                <option value="stress">压力有点大，想清爽不负担</option>
+                <option value="workout">今天运动了，想补充蛋白</option>
+                <option value="comfort">想被安慰，想吃柔软满足的</option>
+                <option value="missYou">呜呜呜我有点想你</option>
+              </select>
+            </div>
+            <div class="care-field">
+              <label for="ingredientSelect">今天想靠近哪类食材</label>
+              <select id="ingredientSelect">
+                <option value="any">不挑，交给你安排</option>
+                <option value="chicken">鸡肉/鸡蛋，踏实高蛋白</option>
+                <option value="beef">牛肉，想吃得有力量</option>
+                <option value="seafood">鱼虾海鲜，清爽鲜美</option>
+                <option value="tofu">豆腐豆类，温柔植物蛋白</option>
+                <option value="vegetable">多一点蔬菜，轻盈舒服</option>
+                <option value="grain">米面杂粮，想要饱饱的</option>
+              </select>
+            </div>
+            <div class="care-field">
+              <label for="flavorSelect">今天想要什么味道</label>
+              <select id="flavorSelect">
+                <option value="any">都好，别太麻烦</option>
+                <option value="light">清淡鲜甜</option>
+                <option value="fresh">酸甜清新</option>
+                <option value="savory">咸香下饭</option>
+                <option value="sweet">温柔甜口</option>
+                <option value="spicy">一点点辣，提提精神</option>
+                <option value="soup">热汤暖胃</option>
+              </select>
+            </div>
+          </div>
+          <div class="hero-actions">
+            <button class="btn btn-primary" id="generateBtn" type="button">✨ 给今天安排三餐</button>
+            <button class="btn" id="savePlanBtn" type="button">💾 替我记住今天</button>
+            <button class="btn btn-danger" id="clearPlanBtn" type="button">重新留白今天</button>
+          </div>
+          <div class="bunny-note">🐇 小兔兔会优先挑更适合增重、热乎、家常的中餐</div>
+        </div>
+
+        <aside class="summary-panel" aria-label="每日营养摘要">
+          <div>
+            <div class="panel-title">
+              <h3>今天的营养小账本</h3>
+              <span class="status-dot" aria-hidden="true"></span>
+            </div>
+            <p style="margin:0 0 18px;color:var(--muted);line-height:1.65;">我就是想把你养成小香猪了我，小宝贝我给你算过了，要争取热量每天吃1933~2033kcal，蛋白质每天吃87g，脂肪每天吃54g，碳水每天吃279g。要照顾好自己呀！</p>
+          </div>
+          <div class="nutrition-grid" id="nutritionSummary"></div>
+        </aside>
+      </section>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="section" aria-labelledby="dailyTitle">
+      <div class="section-title">
+        <div>
+          <h3 id="dailyTitle"><span class="rabbit-sprinkle">🐰 今天想给你吃这些</span></h3>
+          <p>有点niu</p>
+        </div>
+        <span class="meta-chip" id="planStatus">今天还没有被好好安排</span>
+      </div>
+      <div class="daily-grid" id="dailyGrid"></div>
+    </section>
+
+    <section class="section" aria-labelledby="recipeLibraryLaunchTitle">
+      <div class="recipe-launch-panel">
+        <div>
+          <h3 id="recipeLibraryLaunchTitle"><span class="rabbit-sprinkle">🐇 给你慢慢挑的食谱库</span></h3>
+          <p>想自己挑也可以，点开之后再按菜名、食材、偏好和时间慢慢找。</p>
+        </div>
+        <button class="btn btn-primary" id="openRecipeLibraryBtn" type="button">打开菜谱界面</button>
+      </div>
+    </section>
+
+    <section class="section modal-overlay recipe-library-overlay" id="recipeLibrarySection" aria-hidden="true" hidden>
+      <article class="modal recipe-library-modal" role="dialog" aria-modal="true" aria-labelledby="filterTitle">
+      <div class="modal-head">
+        <div class="recipe-library-title">
+          <h3 id="filterTitle"><span class="rabbit-sprinkle">🐇 给你慢慢挑的食谱库</span></h3>
+          <p>想自己挑也可以，按菜名、食材、偏好和时间找一餐刚刚好的。</p>
+        </div>
+        <button class="icon-btn" id="closeRecipeLibraryBtn" type="button" aria-label="关闭菜谱界面">×</button>
+      </div>
+      <div class="filter-panel">
+        <div class="filters">
+          <div class="field">
+            <label for="searchInput">关键词</label>
+            <input id="searchInput" type="search" placeholder="例如：鸡胸肉、燕麦、豆腐">
+          </div>
+          <div class="field">
+            <label for="mealFilter">餐别</label>
+            <select id="mealFilter">
+              <option value="all">全部</option>
+              <option value="breakfast">早餐</option>
+              <option value="lunch">午餐</option>
+              <option value="dinner">晚餐</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="preferenceFilter">饮食偏好</label>
+            <select id="preferenceFilter">
+              <option value="all">全部</option>
+              <option value="普通">普通</option>
+              <option value="低脂">低脂</option>
+              <option value="高蛋白">高蛋白</option>
+              <option value="素食">素食</option>
+              <option value="低碳水">低碳水</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="difficultyFilter">难度</label>
+            <select id="difficultyFilter">
+              <option value="all">全部</option>
+              <option value="简单">简单</option>
+              <option value="中等">中等</option>
+              <option value="稍难">稍难</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="timeFilter">烹饪时间</label>
+            <select id="timeFilter">
+              <option value="all">全部</option>
+              <option value="15">15 分钟内</option>
+              <option value="30">30 分钟内</option>
+              <option value="60">60 分钟内</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="list-toolbar">
+        <span id="resultCount">共 0 个食谱</span>
+        <button class="btn btn-ghost" id="resetFiltersBtn" type="button">重置筛选</button>
+      </div>
+      <div class="recipe-grid" id="recipeGrid"></div>
+      <div class="library-more-row">
+        <button class="btn btn-ghost" id="loadMoreRecipesBtn" type="button">显示更多食谱</button>
+      </div>
+      </article>
+    </section>
+
+    <section class="section" aria-labelledby="favoritesTitle">
+      <div class="section-title">
+        <div>
+          <h3 id="favoritesTitle"><span class="rabbit-sprinkle">♡ 奶油宝宝喜欢的</span></h3>
+          <p>喜欢的食谱会留在这里，下次不用重新找。</p>
+        </div>
+      </div>
+      <div class="favorites-panel">
+        <div class="favorite-list" id="favoriteList"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="page-shell">给奶油宝宝的专用食谱选择站！ · 本地运行 · 数据保存在浏览器 localStorage</div>
+  </footer>
+
+  <div class="modal-overlay" id="recipeModal" aria-hidden="true">
+    <article class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <div>
+          <span class="meal-badge" id="modalMeal">食谱</span>
+          <h3 id="modalTitle">这道菜的小细节</h3>
+        </div>
+        <button class="icon-btn" id="closeModalBtn" type="button" aria-label="关闭弹窗">×</button>
+      </div>
+      <div id="modalBody"></div>
+    </article>
+  </div>
+
+  <div class="modal-overlay" id="careModal" aria-hidden="true">
+    <article class="modal care-modal" role="dialog" aria-modal="true" aria-labelledby="careModalTitle">
+      <div class="brand-mark" aria-hidden="true">🐰</div>
+      <h3 id="careModalTitle">抱抱小布布</h3>
+      <p>宝宝叽委委屈屈的你快来微信上找我🥺</p>
+      <button class="btn btn-primary" id="closeCareModalBtn" type="button">我来啦老公</button>
+    </article>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const recipes = [
+      {
+        id: "b01",
+        name: "牛油果鸡蛋全麦吐司",
+        mealType: "breakfast",
+        description: "绵密牛油果搭配煎蛋和全麦吐司，十分钟完成的清爽早餐。",
+        ingredients: ["全麦吐司", "牛油果", "鸡蛋", "樱桃番茄", "黑胡椒"],
+        steps: ["吐司烤至微脆。", "牛油果压泥后加入黑胡椒。", "煎一个溏心蛋，番茄对半切。", "依次铺上牛油果、鸡蛋和番茄即可。"],
+        time: 12,
+        difficulty: "简单",
+        calories: 380,
+        protein: 18,
+        carbs: 34,
+        fat: 20,
+        tags: ["普通", "高蛋白"],
+        suitableFor: "适合上班族、健身入门人群和需要高饱腹早餐的人。"
+      },
+      {
+        id: "b02",
+        name: "香蕉燕麦酸奶杯",
+        mealType: "breakfast",
+        description: "无需开火的轻盈早餐，燕麦和酸奶带来稳定饱腹感。",
+        ingredients: ["即食燕麦", "希腊酸奶", "香蕉", "蓝莓", "奇亚籽"],
+        steps: ["杯底铺燕麦和酸奶。", "香蕉切片，与蓝莓一起加入。", "撒上奇亚籽，冷藏五分钟口感更好。"],
+        time: 8,
+        difficulty: "简单",
+        calories: 330,
+        protein: 16,
+        carbs: 52,
+        fat: 8,
+        tags: ["低脂", "素食"],
+        suitableFor: "适合想快速出门、偏好清爽口感的人。"
+      },
+      {
+        id: "b03",
+        name: "番茄菠菜蛋饼",
+        mealType: "breakfast",
+        description: "蛋香浓郁，加入菠菜和番茄后更轻盈有层次。",
+        ingredients: ["鸡蛋", "菠菜", "番茄", "低脂牛奶", "少量橄榄油"],
+        steps: ["菠菜焯水切碎，番茄切丁。", "鸡蛋加牛奶打散。", "锅中少油，倒入蛋液和蔬菜，小火煎熟。"],
+        time: 15,
+        difficulty: "简单",
+        calories: 290,
+        protein: 22,
+        carbs: 10,
+        fat: 17,
+        tags: ["高蛋白", "低碳水", "低脂"],
+        suitableFor: "适合控碳、增肌或想吃热早餐的人。"
+      },
+      {
+        id: "b04",
+        name: "紫薯豆浆能量碗",
+        mealType: "breakfast",
+        description: "紫薯、豆浆和坚果组成温柔甜香的一碗。",
+        ingredients: ["紫薯", "无糖豆浆", "核桃", "南瓜籽", "椰蓉"],
+        steps: ["紫薯蒸熟压成块。", "倒入温热豆浆。", "撒核桃、南瓜籽和椰蓉。"],
+        time: 20,
+        difficulty: "简单",
+        calories: 410,
+        protein: 14,
+        carbs: 60,
+        fat: 13,
+        tags: ["素食", "普通"],
+        suitableFor: "适合喜欢温热早餐、需要补充碳水的人。"
+      },
+      {
+        id: "b05",
+        name: "鸡胸肉藜麦早餐沙拉",
+        mealType: "breakfast",
+        description: "轻食风早餐，高蛋白又不会太油腻。",
+        ingredients: ["鸡胸肉", "藜麦", "生菜", "黄瓜", "水煮蛋"],
+        steps: ["藜麦煮熟放凉。", "鸡胸肉煎熟后切片。", "蔬菜切好，与鸡蛋和鸡肉拌匀。"],
+        time: 25,
+        difficulty: "中等",
+        calories: 430,
+        protein: 35,
+        carbs: 35,
+        fat: 14,
+        tags: ["高蛋白", "低脂"],
+        suitableFor: "适合晨练后、增肌期或需要强饱腹的人。"
+      },
+      {
+        id: "b06",
+        name: "南瓜小米粥配拌豆腐",
+        mealType: "breakfast",
+        description: "暖胃的小米粥配清爽豆腐，适合慢一点的早晨。",
+        ingredients: ["小米", "南瓜", "嫩豆腐", "葱花", "生抽"],
+        steps: ["南瓜切块，与小米同煮至软糯。", "嫩豆腐切块，加葱花和少量生抽。", "粥盛出后搭配豆腐食用。"],
+        time: 35,
+        difficulty: "简单",
+        calories: 360,
+        protein: 15,
+        carbs: 58,
+        fat: 8,
+        tags: ["低脂", "素食", "普通"],
+        suitableFor: "适合肠胃敏感、早餐喜欢粥品的人。"
+      },
+      {
+        id: "b07",
+        name: "低碳花椰菜蛋杯",
+        mealType: "breakfast",
+        description: "用花椰菜和鸡蛋做成小杯，便携也适合提前准备。",
+        ingredients: ["鸡蛋", "花椰菜", "蘑菇", "低脂奶酪", "欧芹"],
+        steps: ["花椰菜和蘑菇切碎。", "与蛋液和奶酪拌匀。", "倒入模具，烤至凝固。"],
+        time: 28,
+        difficulty: "中等",
+        calories: 300,
+        protein: 24,
+        carbs: 12,
+        fat: 18,
+        tags: ["低碳水", "高蛋白"],
+        suitableFor: "适合控碳人群和喜欢备餐的人。"
+      },
+      {
+        id: "b08",
+        name: "苹果肉桂燕麦粥",
+        mealType: "breakfast",
+        description: "苹果的果香和肉桂的温暖气息，让普通燕麦变得更有仪式感。",
+        ingredients: ["燕麦", "苹果", "牛奶", "肉桂粉", "杏仁片"],
+        steps: ["燕麦与牛奶小火煮开。", "加入苹果丁煮至软。", "撒肉桂粉和杏仁片。"],
+        time: 18,
+        difficulty: "简单",
+        calories: 370,
+        protein: 13,
+        carbs: 58,
+        fat: 10,
+        tags: ["素食", "普通"],
+        suitableFor: "适合喜欢甜口早餐和需要稳定能量的人。"
+      },
+      {
+        id: "b09",
+        name: "鲜虾玉米鸡蛋卷",
+        mealType: "breakfast",
+        description: "鲜虾和玉米让蛋卷更鲜甜，蛋白质充足。",
+        ingredients: ["鸡蛋", "虾仁", "玉米粒", "胡萝卜", "葱花"],
+        steps: ["虾仁切丁焯熟。", "鸡蛋打散，加入玉米、胡萝卜和葱花。", "平底锅摊成蛋饼后卷起切段。"],
+        time: 20,
+        difficulty: "中等",
+        calories: 340,
+        protein: 28,
+        carbs: 18,
+        fat: 17,
+        tags: ["高蛋白", "低碳水"],
+        suitableFor: "适合儿童、健身人群和喜欢鲜味早餐的人。"
+      },
+      {
+        id: "b10",
+        name: "香菇青菜鸡丝米粉",
+        mealType: "breakfast",
+        description: "一碗热乎米粉，清淡但不寡淡。",
+        ingredients: ["米粉", "鸡胸肉", "香菇", "小青菜", "姜丝"],
+        steps: ["米粉泡软，鸡胸肉煮熟撕丝。", "香菇和姜丝煮汤。", "加入米粉、青菜和鸡丝煮熟调味。"],
+        time: 30,
+        difficulty: "中等",
+        calories: 450,
+        protein: 30,
+        carbs: 62,
+        fat: 8,
+        tags: ["低脂", "高蛋白", "普通"],
+        suitableFor: "适合需要热汤早餐和上午消耗较大的人。"
+      },
+      {
+        id: "l01",
+        name: "柠檬香草鸡胸饭",
+        mealType: "lunch",
+        description: "清新的柠檬香气让鸡胸肉不再单调，配糙米更均衡。",
+        ingredients: ["鸡胸肉", "糙米饭", "西兰花", "柠檬", "迷迭香"],
+        steps: ["鸡胸肉用柠檬汁和香草腌制。", "煎至两面金黄。", "搭配糙米饭和焯熟西兰花。"],
+        time: 35,
+        difficulty: "中等",
+        calories: 560,
+        protein: 46,
+        carbs: 58,
+        fat: 15,
+        tags: ["高蛋白", "低脂"],
+        suitableFor: "适合健身、午后需要稳定精力的人。"
+      },
+      {
+        id: "l02",
+        name: "番茄牛肉意面",
+        mealType: "lunch",
+        description: "酸甜番茄酱裹住意面和牛肉，是满足感很强的一餐。",
+        ingredients: ["意面", "牛肉末", "番茄", "洋葱", "罗勒"],
+        steps: ["意面煮至八分熟。", "洋葱炒香，加入牛肉末和番茄熬酱。", "倒入意面翻拌，撒罗勒。"],
+        time: 40,
+        difficulty: "中等",
+        calories: 680,
+        protein: 36,
+        carbs: 82,
+        fat: 22,
+        tags: ["普通", "高蛋白"],
+        suitableFor: "适合需要高能量午餐、喜欢西式口味的人。"
+      },
+      {
+        id: "l03",
+        name: "菌菇豆腐荞麦面",
+        mealType: "lunch",
+        description: "菌菇汤底鲜味足，豆腐和荞麦面让素食也有饱腹感。",
+        ingredients: ["荞麦面", "北豆腐", "香菇", "金针菇", "小青菜"],
+        steps: ["菌菇煮出鲜汤。", "加入豆腐和荞麦面。", "最后放小青菜，少量盐调味。"],
+        time: 25,
+        difficulty: "简单",
+        calories: 480,
+        protein: 24,
+        carbs: 68,
+        fat: 12,
+        tags: ["素食", "低脂"],
+        suitableFor: "适合素食者和想吃清淡午餐的人。"
+      },
+      {
+        id: "l04",
+        name: "照烧三文鱼藜麦碗",
+        mealType: "lunch",
+        description: "三文鱼油脂丰润，配藜麦和蔬菜，营养密度高。",
+        ingredients: ["三文鱼", "藜麦", "芦笋", "胡萝卜", "照烧汁"],
+        steps: ["藜麦煮熟。", "三文鱼煎熟并刷少量照烧汁。", "芦笋和胡萝卜焯熟后装碗。"],
+        time: 32,
+        difficulty: "中等",
+        calories: 620,
+        protein: 38,
+        carbs: 52,
+        fat: 28,
+        tags: ["高蛋白", "普通"],
+        suitableFor: "适合需要优质脂肪、工作日午餐想吃得精致的人。"
+      },
+      {
+        id: "l05",
+        name: "低脂鸡丝凉面",
+        mealType: "lunch",
+        description: "芝麻香降低油量后依然足，夏天吃很舒服。",
+        ingredients: ["全麦面", "鸡胸肉", "黄瓜", "胡萝卜", "低脂芝麻酱"],
+        steps: ["面条煮熟过凉水。", "鸡胸肉煮熟撕丝，蔬菜切丝。", "用低脂芝麻酱调汁拌匀。"],
+        time: 28,
+        difficulty: "简单",
+        calories: 540,
+        protein: 38,
+        carbs: 70,
+        fat: 12,
+        tags: ["低脂", "高蛋白"],
+        suitableFor: "适合夏季午餐、需要便当的人。"
+      },
+      {
+        id: "l06",
+        name: "鹰嘴豆彩蔬咖喱",
+        mealType: "lunch",
+        description: "植物蛋白和多种蔬菜组成浓郁但温和的咖喱。",
+        ingredients: ["鹰嘴豆", "土豆", "胡萝卜", "彩椒", "咖喱粉"],
+        steps: ["蔬菜切块炒香。", "加入鹰嘴豆和咖喱粉翻炒。", "加水炖至软糯收汁。"],
+        time: 45,
+        difficulty: "中等",
+        calories: 590,
+        protein: 22,
+        carbs: 86,
+        fat: 17,
+        tags: ["素食", "普通"],
+        suitableFor: "适合素食者和喜欢浓郁香料的人。"
+      },
+      {
+        id: "l07",
+        name: "黑椒牛柳杂粮饭",
+        mealType: "lunch",
+        description: "牛柳快炒保持嫩度，黑椒香气非常下饭。",
+        ingredients: ["牛柳", "杂粮饭", "洋葱", "青椒", "黑胡椒"],
+        steps: ["牛柳切条腌制。", "洋葱青椒快炒后盛出。", "牛柳大火炒熟，与蔬菜混合配杂粮饭。"],
+        time: 30,
+        difficulty: "中等",
+        calories: 650,
+        protein: 42,
+        carbs: 66,
+        fat: 23,
+        tags: ["高蛋白", "普通"],
+        suitableFor: "适合午餐需要足够饱腹和喜欢肉食的人。"
+      },
+      {
+        id: "l08",
+        name: "虾仁西兰花豆腐饭",
+        mealType: "lunch",
+        description: "虾仁、豆腐和西兰花组成轻盈高蛋白午餐。",
+        ingredients: ["虾仁", "北豆腐", "西兰花", "米饭", "蒜末"],
+        steps: ["西兰花焯水，豆腐切块煎定型。", "蒜末炒香后加入虾仁。", "放入豆腐和西兰花调味，配米饭。"],
+        time: 26,
+        difficulty: "简单",
+        calories: 520,
+        protein: 40,
+        carbs: 55,
+        fat: 14,
+        tags: ["高蛋白", "低脂"],
+        suitableFor: "适合控脂、想吃得清爽的人。"
+      },
+      {
+        id: "l09",
+        name: "牛油果鸡肉卷",
+        mealType: "lunch",
+        description: "全麦饼卷入鸡肉和牛油果，便携又有满足感。",
+        ingredients: ["全麦饼", "鸡腿肉", "牛油果", "生菜", "酸奶酱"],
+        steps: ["鸡腿肉煎熟切条。", "牛油果切片，生菜洗净。", "饼皮抹酸奶酱，卷入所有食材。"],
+        time: 24,
+        difficulty: "简单",
+        calories: 610,
+        protein: 34,
+        carbs: 50,
+        fat: 30,
+        tags: ["普通", "高蛋白"],
+        suitableFor: "适合便当、户外午餐或不想吃米饭的人。"
+      },
+      {
+        id: "l10",
+        name: "低碳牛肉生菜碗",
+        mealType: "lunch",
+        description: "用生菜和蔬菜替代主食，牛肉提供扎实蛋白质。",
+        ingredients: ["瘦牛肉", "罗马生菜", "鸡蛋", "黄瓜", "蘑菇"],
+        steps: ["牛肉切片煎熟。", "蘑菇炒香，鸡蛋煮熟。", "与生菜、黄瓜装碗，淋少量油醋汁。"],
+        time: 25,
+        difficulty: "简单",
+        calories: 460,
+        protein: 44,
+        carbs: 14,
+        fat: 25,
+        tags: ["低碳水", "高蛋白"],
+        suitableFor: "适合控碳和午后不想犯困的人。"
+      },
+      {
+        id: "d01",
+        name: "清蒸鲈鱼配时蔬",
+        mealType: "dinner",
+        description: "晚餐吃鱼更轻松，清蒸保留鲜味和低负担。",
+        ingredients: ["鲈鱼", "小青菜", "姜丝", "葱", "蒸鱼豉油"],
+        steps: ["鲈鱼处理干净，铺姜丝。", "上锅蒸熟后倒掉多余汤汁。", "淋蒸鱼豉油，搭配焯青菜。"],
+        time: 28,
+        difficulty: "中等",
+        calories: 420,
+        protein: 42,
+        carbs: 12,
+        fat: 20,
+        tags: ["低碳水", "高蛋白", "低脂"],
+        suitableFor: "适合晚餐想清淡、控脂和补充蛋白的人。"
+      },
+      {
+        id: "d02",
+        name: "番茄豆腐牛肉汤",
+        mealType: "dinner",
+        description: "番茄汤底酸甜开胃，豆腐和牛肉让晚餐有温度。",
+        ingredients: ["番茄", "嫩豆腐", "牛肉片", "金针菇", "香菜"],
+        steps: ["番茄炒出汁后加水煮开。", "加入豆腐和金针菇。", "最后涮入牛肉片，撒香菜。"],
+        time: 25,
+        difficulty: "简单",
+        calories: 430,
+        protein: 36,
+        carbs: 20,
+        fat: 22,
+        tags: ["高蛋白", "低碳水"],
+        suitableFor: "适合晚餐想喝汤、控制主食的人。"
+      },
+      {
+        id: "d03",
+        name: "香煎鸡腿南瓜盘",
+        mealType: "dinner",
+        description: "鸡腿外香里嫩，南瓜提供温和甜味和碳水。",
+        ingredients: ["去皮鸡腿肉", "南瓜", "芦笋", "蒜末", "黑胡椒"],
+        steps: ["南瓜切块烤熟或蒸熟。", "鸡腿肉用黑胡椒腌制后煎熟。", "芦笋快炒，与鸡腿和南瓜装盘。"],
+        time: 38,
+        difficulty: "中等",
+        calories: 560,
+        protein: 42,
+        carbs: 42,
+        fat: 23,
+        tags: ["高蛋白", "普通"],
+        suitableFor: "适合运动后晚餐和需要恢复体力的人。"
+      },
+      {
+        id: "d04",
+        name: "素食麻婆豆腐糙米饭",
+        mealType: "dinner",
+        description: "用菌菇替代肉末，保留麻婆豆腐的香气。",
+        ingredients: ["北豆腐", "香菇", "糙米饭", "豆瓣酱", "花椒粉"],
+        steps: ["香菇切碎炒香。", "加入豆瓣酱和豆腐轻煮入味。", "撒花椒粉，搭配糙米饭。"],
+        time: 32,
+        difficulty: "中等",
+        calories: 580,
+        protein: 25,
+        carbs: 72,
+        fat: 20,
+        tags: ["素食", "普通"],
+        suitableFor: "适合素食者和喜欢川味但想少油的人。"
+      },
+      {
+        id: "d05",
+        name: "低脂冬瓜虾仁汤",
+        mealType: "dinner",
+        description: "冬瓜清甜，虾仁鲜美，很适合轻晚餐。",
+        ingredients: ["冬瓜", "虾仁", "姜片", "小葱", "白胡椒"],
+        steps: ["冬瓜切片，姜片煮汤。", "加入冬瓜煮软。", "放入虾仁煮熟，撒葱花和白胡椒。"],
+        time: 20,
+        difficulty: "简单",
+        calories: 260,
+        protein: 28,
+        carbs: 15,
+        fat: 8,
+        tags: ["低脂", "高蛋白", "低碳水"],
+        suitableFor: "适合晚餐想轻盈、夜间不想有负担的人。"
+      },
+      {
+        id: "d06",
+        name: "烤蔬菜鹰嘴豆沙拉",
+        mealType: "dinner",
+        description: "烤蔬菜甜味浓缩，鹰嘴豆带来植物蛋白。",
+        ingredients: ["鹰嘴豆", "彩椒", "西葫芦", "茄子", "酸奶酱"],
+        steps: ["蔬菜切块，少油拌匀。", "与鹰嘴豆一起烤至微焦。", "淋酸奶酱装盘。"],
+        time: 42,
+        difficulty: "中等",
+        calories: 510,
+        protein: 20,
+        carbs: 66,
+        fat: 18,
+        tags: ["素食", "低脂"],
+        suitableFor: "适合素食者和想增加蔬菜摄入的人。"
+      },
+      {
+        id: "d07",
+        name: "蒜香西兰花鸡胸",
+        mealType: "dinner",
+        description: "非常经典的控脂晚餐，简单稳定不出错。",
+        ingredients: ["鸡胸肉", "西兰花", "蒜末", "蘑菇", "橄榄油"],
+        steps: ["鸡胸肉切片腌制。", "西兰花焯水，蘑菇切片。", "少油炒香蒜末，加入鸡胸和蔬菜翻炒。"],
+        time: 24,
+        difficulty: "简单",
+        calories: 390,
+        protein: 45,
+        carbs: 18,
+        fat: 14,
+        tags: ["低脂", "高蛋白", "低碳水"],
+        suitableFor: "适合减脂、健身和晚餐想简单的人。"
+      },
+      {
+        id: "d08",
+        name: "日式肥牛寿喜锅",
+        mealType: "dinner",
+        description: "一锅端的暖心晚餐，蔬菜、豆腐和肥牛都有。",
+        ingredients: ["肥牛卷", "豆腐", "白菜", "香菇", "魔芋丝"],
+        steps: ["锅中放入白菜、豆腐、香菇和魔芋丝。", "加入寿喜烧汁和少量水。", "煮开后放肥牛卷至变色。"],
+        time: 30,
+        difficulty: "简单",
+        calories: 620,
+        protein: 38,
+        carbs: 30,
+        fat: 38,
+        tags: ["低碳水", "普通"],
+        suitableFor: "适合寒冷晚上、想吃锅物但控制主食的人。"
+      },
+      {
+        id: "d09",
+        name: "鲜虾蔬菜蛋炒饭",
+        mealType: "dinner",
+        description: "用隔夜饭和大量蔬菜做一份不油腻的炒饭。",
+        ingredients: ["米饭", "虾仁", "鸡蛋", "豌豆", "胡萝卜"],
+        steps: ["鸡蛋炒散盛出。", "虾仁和蔬菜炒熟。", "加入米饭和鸡蛋翻炒调味。"],
+        time: 22,
+        difficulty: "简单",
+        calories: 540,
+        protein: 32,
+        carbs: 72,
+        fat: 13,
+        tags: ["普通", "高蛋白"],
+        suitableFor: "适合想快速解决晚餐、家里有剩饭的人。"
+      },
+      {
+        id: "d10",
+        name: "低碳鸡蛋豆腐煲",
+        mealType: "dinner",
+        description: "鸡蛋和豆腐做主角，软嫩热乎，碳水很低。",
+        ingredients: ["鸡蛋", "嫩豆腐", "虾皮", "娃娃菜", "葱花"],
+        steps: ["鸡蛋煎成厚块。", "砂锅中放娃娃菜、豆腐和虾皮。", "加入鸡蛋块小火煲十分钟，撒葱花。"],
+        time: 26,
+        difficulty: "简单",
+        calories: 360,
+        protein: 30,
+        carbs: 13,
+        fat: 22,
+        tags: ["低碳水", "高蛋白", "素食"],
+        suitableFor: "适合控碳晚餐、喜欢软嫩口感的人。"
+      },
+      {
+        id: "b11",
+        name: "草莓奶香燕麦松饼",
+        mealType: "breakfast",
+        description: "软软的小松饼配草莓，像把早晨哄得甜一点。",
+        ingredients: ["燕麦粉", "鸡蛋", "牛奶", "草莓", "少量蜂蜜"],
+        steps: ["燕麦粉、鸡蛋和牛奶调成面糊。", "平底锅小火煎成小饼。", "放上草莓，淋少量蜂蜜。"],
+        time: 22,
+        difficulty: "简单",
+        calories: 390,
+        protein: 17,
+        carbs: 55,
+        fat: 12,
+        tags: ["普通", "素食"],
+        suitableFor: "适合想吃甜甜早餐、但又不想太腻的时候。"
+      },
+      {
+        id: "b12",
+        name: "鸡蛋虾仁粥",
+        mealType: "breakfast",
+        description: "温热软糯，有虾仁的鲜味，适合需要被暖一暖的早晨。",
+        ingredients: ["大米", "鸡蛋", "虾仁", "姜丝", "小葱"],
+        steps: ["大米煮成绵软白粥。", "加入姜丝和虾仁煮熟。", "淋入蛋液搅散，撒葱花。"],
+        time: 35,
+        difficulty: "简单",
+        calories: 410,
+        protein: 26,
+        carbs: 58,
+        fat: 9,
+        tags: ["低脂", "高蛋白", "普通"],
+        suitableFor: "适合胃口一般、想吃热乎又好消化的人。"
+      },
+      {
+        id: "b13",
+        name: "豆腐蔬菜早餐卷",
+        mealType: "breakfast",
+        description: "豆腐和蔬菜卷进全麦饼里，轻盈但不会空落落。",
+        ingredients: ["全麦饼", "北豆腐", "生菜", "彩椒", "黄瓜"],
+        steps: ["豆腐煎至微黄。", "蔬菜切条备用。", "全麦饼加热后卷入豆腐和蔬菜。"],
+        time: 18,
+        difficulty: "简单",
+        calories: 360,
+        protein: 20,
+        carbs: 42,
+        fat: 13,
+        tags: ["素食", "低脂"],
+        suitableFor: "适合想吃清爽早餐、又希望有一点饱腹感的人。"
+      },
+      {
+        id: "b14",
+        name: "火腿蘑菇蛋白杯",
+        mealType: "breakfast",
+        description: "蛋白质很足的小杯子，适合忙但想好好吃的早晨。",
+        ingredients: ["鸡蛋", "低脂火腿", "蘑菇", "菠菜", "低脂奶酪"],
+        steps: ["蘑菇和菠菜切碎。", "与蛋液、火腿丁和奶酪混合。", "倒入小碗或模具烤熟。"],
+        time: 25,
+        difficulty: "中等",
+        calories: 320,
+        protein: 30,
+        carbs: 10,
+        fat: 17,
+        tags: ["高蛋白", "低碳水"],
+        suitableFor: "适合运动日、控碳日和需要精神一点的早晨。"
+      },
+      {
+        id: "b15",
+        name: "红枣山药小米糊",
+        mealType: "breakfast",
+        description: "细腻温润的一杯，像给胃口盖一条小毯子。",
+        ingredients: ["小米", "山药", "红枣", "牛奶", "枸杞"],
+        steps: ["山药去皮切块，红枣去核。", "与小米一起煮熟。", "加入牛奶打成细腻米糊。"],
+        time: 30,
+        difficulty: "简单",
+        calories: 380,
+        protein: 12,
+        carbs: 66,
+        fat: 8,
+        tags: ["低脂", "素食", "普通"],
+        suitableFor: "适合怕冷、胃口软软的早晨。"
+      },
+      {
+        id: "l11",
+        name: "蒜香虾仁芦笋饭",
+        mealType: "lunch",
+        description: "虾仁鲜甜、芦笋清脆，是不沉重但很满足的一餐。",
+        ingredients: ["虾仁", "芦笋", "糙米饭", "蒜末", "玉米粒"],
+        steps: ["虾仁用少量盐和黑胡椒腌制。", "蒜末炒香后加入虾仁和芦笋。", "搭配糙米饭和玉米粒装盘。"],
+        time: 26,
+        difficulty: "简单",
+        calories: 530,
+        protein: 38,
+        carbs: 60,
+        fat: 13,
+        tags: ["高蛋白", "低脂"],
+        suitableFor: "适合想吃鲜一点、午后还想轻快的人。"
+      },
+      {
+        id: "l12",
+        name: "南瓜鸡肉焗饭",
+        mealType: "lunch",
+        description: "南瓜的甜和鸡肉的香叠在一起，满足但不粗暴。",
+        ingredients: ["鸡腿肉", "南瓜", "米饭", "蘑菇", "低脂奶酪"],
+        steps: ["鸡腿肉和蘑菇炒熟。", "南瓜蒸熟压泥，与米饭混合。", "撒奶酪后烤至表面微黄。"],
+        time: 45,
+        difficulty: "中等",
+        calories: 690,
+        protein: 40,
+        carbs: 82,
+        fat: 22,
+        tags: ["普通", "高蛋白"],
+        suitableFor: "适合需要被安慰、想吃暖暖焗饭的午餐。"
+      },
+      {
+        id: "l13",
+        name: "酸辣番茄豆腐粉",
+        mealType: "lunch",
+        description: "酸辣开胃但不厚重，适合没胃口时把食欲哄回来。",
+        ingredients: ["番茄", "豆腐", "红薯粉", "金针菇", "青菜"],
+        steps: ["番茄炒出汁后加水。", "放入豆腐、金针菇和红薯粉。", "加少量醋和辣椒油，最后放青菜。"],
+        time: 28,
+        difficulty: "简单",
+        calories: 520,
+        protein: 22,
+        carbs: 78,
+        fat: 13,
+        tags: ["素食", "普通"],
+        suitableFor: "适合想吃酸辣、但又不想太油的人。"
+      },
+      {
+        id: "l14",
+        name: "黑椒鸡胸蘑菇盖饭",
+        mealType: "lunch",
+        description: "黑椒香气很踏实，鸡胸和蘑菇让一餐稳稳落地。",
+        ingredients: ["鸡胸肉", "蘑菇", "米饭", "洋葱", "黑胡椒"],
+        steps: ["鸡胸肉切片腌制。", "洋葱和蘑菇炒香。", "加入鸡胸肉炒熟，盖在米饭上。"],
+        time: 24,
+        difficulty: "简单",
+        calories: 570,
+        protein: 44,
+        carbs: 62,
+        fat: 14,
+        tags: ["高蛋白", "低脂"],
+        suitableFor: "适合忙碌午餐、想吃下饭但不油腻的人。"
+      },
+      {
+        id: "l15",
+        name: "彩蔬鸡蛋乌冬",
+        mealType: "lunch",
+        description: "软糯乌冬配蔬菜和鸡蛋，简单、热乎、很好入口。",
+        ingredients: ["乌冬面", "鸡蛋", "胡萝卜", "白菜", "香菇"],
+        steps: ["蔬菜和香菇切好煮汤。", "加入乌冬面煮散。", "打入鸡蛋，调味后出锅。"],
+        time: 20,
+        difficulty: "简单",
+        calories: 560,
+        protein: 22,
+        carbs: 86,
+        fat: 13,
+        tags: ["普通", "素食"],
+        suitableFor: "适合下雨天、忙完后想吃一碗热面的午餐。"
+      },
+      {
+        id: "d11",
+        name: "丝瓜虾仁豆腐汤",
+        mealType: "dinner",
+        description: "丝瓜清甜、虾仁鲜、豆腐软，是很温柔的晚餐汤。",
+        ingredients: ["丝瓜", "虾仁", "嫩豆腐", "姜丝", "小葱"],
+        steps: ["丝瓜去皮切块，豆腐切块。", "姜丝煮汤后加入丝瓜和豆腐。", "放虾仁煮熟，撒葱花。"],
+        time: 20,
+        difficulty: "简单",
+        calories: 310,
+        protein: 30,
+        carbs: 16,
+        fat: 14,
+        tags: ["低脂", "高蛋白", "低碳水"],
+        suitableFor: "适合晚餐想清淡、想喝热汤的人。"
+      },
+      {
+        id: "d12",
+        name: "番茄鸡蛋牛肉烩菜",
+        mealType: "dinner",
+        description: "酸甜番茄把牛肉和鸡蛋包住，暖暖的一锅很安心。",
+        ingredients: ["番茄", "鸡蛋", "牛肉片", "娃娃菜", "金针菇"],
+        steps: ["鸡蛋炒熟盛出。", "番茄炒出汁后加水。", "加入蔬菜、牛肉和鸡蛋煮熟。"],
+        time: 26,
+        difficulty: "简单",
+        calories: 480,
+        protein: 38,
+        carbs: 24,
+        fat: 25,
+        tags: ["高蛋白", "低碳水"],
+        suitableFor: "适合想吃热乎烩菜、又不想吃太多主食的晚上。"
+      },
+      {
+        id: "d13",
+        name: "椒香鸡丝拌荞麦面",
+        mealType: "dinner",
+        description: "微微椒香，清爽不腻，晚餐吃也不会太压人。",
+        ingredients: ["荞麦面", "鸡胸肉", "黄瓜", "胡萝卜", "花椒油"],
+        steps: ["荞麦面煮熟过凉。", "鸡胸肉煮熟撕丝，蔬菜切丝。", "用少量花椒油、生抽和醋拌匀。"],
+        time: 25,
+        difficulty: "简单",
+        calories: 460,
+        protein: 34,
+        carbs: 58,
+        fat: 10,
+        tags: ["低脂", "高蛋白"],
+        suitableFor: "适合想吃清爽面食、但又要蛋白质够的人。"
+      },
+      {
+        id: "d14",
+        name: "奶香蘑菇鸡肉汤",
+        mealType: "dinner",
+        description: "淡淡奶香和蘑菇香气，很像一个温柔的收尾。",
+        ingredients: ["鸡腿肉", "口蘑", "牛奶", "洋葱", "西兰花"],
+        steps: ["鸡腿肉和洋葱炒香。", "加入口蘑和少量水煮开。", "倒入牛奶，小火煮到微稠，放西兰花。"],
+        time: 35,
+        difficulty: "中等",
+        calories: 520,
+        protein: 40,
+        carbs: 24,
+        fat: 28,
+        tags: ["高蛋白", "低碳水"],
+        suitableFor: "适合累了一天、想被奶香和热汤安抚的人。"
+      },
+      {
+        id: "d15",
+        name: "香煎豆腐蔬菜盘",
+        mealType: "dinner",
+        description: "豆腐煎得外脆里嫩，配蔬菜吃起来轻松又满足。",
+        ingredients: ["北豆腐", "西兰花", "胡萝卜", "蘑菇", "芝麻酱"],
+        steps: ["豆腐切块煎至两面金黄。", "蔬菜焯水或快炒。", "淋少量芝麻酱汁装盘。"],
+        time: 24,
+        difficulty: "简单",
+        calories: 420,
+        protein: 24,
+        carbs: 28,
+        fat: 24,
+        tags: ["素食", "低碳水"],
+        suitableFor: "适合素食晚餐、想吃清爽又有口感的人。"
+      }
+    ];
+
+    recipes.push(...[
+      {id:"b16",name:"鸡蛋肉松青菜粥",mealType:"breakfast",description:"热乎软糯，肉松和鸡蛋让早晨更有力气。",ingredients:["大米","鸡蛋","肉松","小青菜","香油"],steps:["大米煮成绵软白粥。","加入青菜碎和蛋液搅散。","出锅撒肉松和少量香油。"],time:32,difficulty:"简单",calories:520,protein:24,carbs:78,fat:13,tags:["普通","高蛋白"],suitableFor:"适合想吃热乎早餐、需要增重和补能量的人。"},
+      {id:"b17",name:"红糖芝麻汤圆蛋花羹",mealType:"breakfast",description:"甜甜暖暖的一碗，适合没胃口时先把能量补起来。",ingredients:["小汤圆","鸡蛋","红糖","黑芝麻","枸杞"],steps:["水开后放入小汤圆煮熟。","加入红糖和枸杞。","淋入蛋液，撒黑芝麻。"],time:15,difficulty:"简单",calories:480,protein:13,carbs:82,fat:12,tags:["普通","素食"],suitableFor:"适合想吃甜口、早上需要快速补热量的人。"},
+      {id:"b18",name:"花生酱香蕉厚吐司",mealType:"breakfast",description:"香香甜甜，热量友好，吃完很有满足感。",ingredients:["厚吐司","花生酱","香蕉","牛奶","坚果碎"],steps:["吐司烤至微脆。","抹花生酱，铺香蕉片。","撒坚果碎，搭配牛奶。"],time:10,difficulty:"简单",calories:620,protein:21,carbs:76,fat:26,tags:["普通","素食"],suitableFor:"适合增重期早餐、想吃省事又高能量的人。"},
+      {id:"b19",name:"鲜肉小馄饨",mealType:"breakfast",description:"一碗鲜香小馄饨，暖胃也很踏实。",ingredients:["小馄饨","猪肉馅","紫菜","虾皮","小葱"],steps:["水开后下小馄饨。","碗中放紫菜、虾皮和葱花。","馄饨煮熟后连汤倒入。"],time:18,difficulty:"简单",calories:540,protein:28,carbs:64,fat:19,tags:["普通","高蛋白"],suitableFor:"适合喜欢中式热汤早餐、想吃得扎实的人。"},
+      {id:"b20",name:"牛肉鸡蛋米粉汤",mealType:"breakfast",description:"牛肉和鸡蛋把米粉汤变成很认真醒胃的一餐。",ingredients:["米粉","牛肉片","鸡蛋","青菜","姜丝"],steps:["米粉泡软后煮开。","加入姜丝和青菜。","放牛肉片和煎蛋，调味出锅。"],time:25,difficulty:"中等",calories:650,protein:38,carbs:82,fat:18,tags:["高蛋白","普通"],suitableFor:"适合上午消耗大、想增重又爱吃粉的人。"},
+      {id:"b21",name:"香葱火腿鸡蛋饼",mealType:"breakfast",description:"外边微香、里面柔软，配豆浆刚刚好。",ingredients:["面粉","鸡蛋","火腿","小葱","牛奶"],steps:["面粉、鸡蛋和牛奶调成面糊。","加入火腿丁和葱花。","平底锅小火摊熟。"],time:18,difficulty:"简单",calories:560,protein:26,carbs:68,fat:20,tags:["普通","高蛋白"],suitableFor:"适合想吃中式饼类早餐、需要更高热量的人。"},
+      {id:"b22",name:"红枣花生牛奶燕麦",mealType:"breakfast",description:"奶香、枣香和花生香都在一碗里，很适合慢慢吃。",ingredients:["燕麦","牛奶","红枣","花生碎","鸡蛋"],steps:["燕麦和牛奶小火煮开。","加入红枣丁和花生碎。","打入鸡蛋搅成蛋花。"],time:16,difficulty:"简单",calories:590,protein:25,carbs:72,fat:22,tags:["普通","高蛋白"],suitableFor:"适合增重期、想吃甜香热早餐的人。"},
+      {id:"b23",name:"南瓜腊肠焖饭团",mealType:"breakfast",description:"南瓜甜、腊肠香，捏成小饭团很可爱也很顶饱。",ingredients:["米饭","南瓜","腊肠","海苔","芝麻"],steps:["南瓜蒸熟压碎。","腊肠切丁煎香后拌入米饭。","加南瓜泥捏成饭团，裹海苔芝麻。"],time:28,difficulty:"中等",calories:680,protein:20,carbs:92,fat:26,tags:["普通"],suitableFor:"适合想吃咸香早餐、需要补碳水和热量的人。"},
+      {id:"b24",name:"猪肝瘦肉青菜粥",mealType:"breakfast",description:"广东风味的暖粥，鲜香又补蛋白。",ingredients:["大米","猪肝","瘦肉","青菜","姜丝"],steps:["大米煮成粥底。","猪肝和瘦肉切片腌制。","加入粥中煮熟，最后放青菜。"],time:38,difficulty:"中等",calories:560,protein:36,carbs:66,fat:15,tags:["高蛋白","普通"],suitableFor:"适合想补铁、早餐喜欢热粥的人。"},
+      {id:"b25",name:"芝麻酱拌热干面",mealType:"breakfast",description:"香浓芝麻酱裹住面条，增重期很友好。",ingredients:["碱水面","芝麻酱","萝卜丁","小葱","花生碎"],steps:["面条煮熟沥干。","芝麻酱用温水和生抽调开。","拌入面条，撒萝卜丁、葱花和花生碎。"],time:15,difficulty:"简单",calories:720,protein:22,carbs:96,fat:28,tags:["普通","素食"],suitableFor:"适合需要高热量早餐、喜欢面食的人。"},
+      {id:"b26",name:"鸡丝香菇糯米烧麦",mealType:"breakfast",description:"糯米软糯，鸡丝和香菇很香，吃几个就很满足。",ingredients:["糯米","鸡腿肉","香菇","烧麦皮","胡萝卜"],steps:["糯米蒸熟。","鸡腿肉、香菇和胡萝卜炒香。","拌入糯米包入烧麦皮，蒸熟。"],time:50,difficulty:"稍难",calories:690,protein:30,carbs:98,fat:19,tags:["普通","高蛋白"],suitableFor:"适合周末早餐和想备餐的人。"},
+      {id:"b27",name:"牛奶红豆小米粥",mealType:"breakfast",description:"红豆沙沙的，牛奶让粥更香更柔软。",ingredients:["小米","红豆","牛奶","红枣","冰糖"],steps:["红豆提前煮软。","加入小米和红枣煮成粥。","最后倒入牛奶小火加热。"],time:45,difficulty:"简单",calories:540,protein:18,carbs:92,fat:12,tags:["素食","普通"],suitableFor:"适合喜欢甜粥、想温柔补能量的人。"},
+      {id:"b28",name:"鸡蛋培根葱油拌饭",mealType:"breakfast",description:"葱油香气一出来，早晨就有了认真吃饭的理由。",ingredients:["米饭","鸡蛋","培根","小葱","生抽"],steps:["培根煎香切碎。","鸡蛋煎熟。","热米饭拌葱油和生抽，盖上鸡蛋培根。"],time:14,difficulty:"简单",calories:700,protein:28,carbs:78,fat:30,tags:["普通","高蛋白"],suitableFor:"适合有剩饭、想快速吃饱的早晨。"},
+      {id:"b29",name:"山药排骨粥",mealType:"breakfast",description:"排骨汤底配山药和米粥，温厚又养胃。",ingredients:["大米","排骨","山药","姜片","葱花"],steps:["排骨焯水后煮汤。","加入大米和山药煮至软烂。","撒葱花调味。"],time:55,difficulty:"中等",calories:630,protein:30,carbs:72,fat:24,tags:["普通","高蛋白"],suitableFor:"适合周末早午餐、想吃得暖暖的人。"},
+      {id:"b30",name:"花卷夹酱牛肉",mealType:"breakfast",description:"中式小汉堡一样的花卷夹肉，香而不腻。",ingredients:["花卷","酱牛肉","黄瓜","鸡蛋","芝麻酱"],steps:["花卷蒸热。","酱牛肉和黄瓜切片。","夹入鸡蛋、牛肉和少量芝麻酱。"],time:12,difficulty:"简单",calories:610,protein:36,carbs:66,fat:22,tags:["高蛋白","普通"],suitableFor:"适合增重期、喜欢咸香早餐的人。"},
+      {id:"b31",name:"桂花酒酿蛋花小圆子",mealType:"breakfast",description:"甜甜糯糯，带一点桂花香，很哄人。",ingredients:["酒酿","小圆子","鸡蛋","桂花蜜","枸杞"],steps:["小圆子煮至浮起。","加入酒酿和枸杞。","淋入蛋液，出锅加桂花蜜。"],time:16,difficulty:"简单",calories:500,protein:12,carbs:88,fat:10,tags:["普通","素食"],suitableFor:"适合想吃甜口热早餐、需要被哄一哄的人。"},
+      {id:"b32",name:"鸡肉玉米蔬菜包",mealType:"breakfast",description:"松软包子里有鸡肉和玉米，方便又顶饱。",ingredients:["面粉","鸡胸肉","玉米粒","胡萝卜","香菇"],steps:["鸡肉、玉米和蔬菜炒成馅。","发面后包入馅料。","上锅蒸熟。"],time:60,difficulty:"稍难",calories:620,protein:34,carbs:88,fat:14,tags:["高蛋白","普通"],suitableFor:"适合备餐早餐、想吃中式面点的人。"},
+      {id:"b33",name:"芝士鸡蛋葱香馒头片",mealType:"breakfast",description:"馒头片煎得金黄，芝士和鸡蛋让它更香。",ingredients:["馒头","鸡蛋","芝士片","小葱","牛奶"],steps:["馒头切片。","鸡蛋加牛奶和葱花打散。","馒头裹蛋液煎熟，夹芝士。"],time:15,difficulty:"简单",calories:590,protein:25,carbs:70,fat:24,tags:["普通","高蛋白"],suitableFor:"适合想把普通馒头吃得更满足的人。"},
+      {id:"l16",name:"土豆牛腩盖饭",mealType:"lunch",description:"软烂牛腩和土豆盖在米饭上，很适合认真增重。",ingredients:["牛腩","土豆","胡萝卜","米饭","八角"],steps:["牛腩焯水后炖至软。","加入土豆和胡萝卜继续焖。","收汁后盖在米饭上。"],time:75,difficulty:"中等",calories:880,protein:46,carbs:104,fat:30,tags:["高蛋白","普通"],suitableFor:"适合增重午餐、想吃扎实家常饭的人。"},
+      {id:"l17",name:"板栗鸡腿焖饭",mealType:"lunch",description:"板栗甜糯、鸡腿鲜香，米饭吸满汤汁。",ingredients:["鸡腿肉","板栗","大米","香菇","胡萝卜"],steps:["鸡腿肉煎香。","加入板栗、香菇和胡萝卜调味。","与大米一起焖熟。"],time:55,difficulty:"中等",calories:820,protein:42,carbs:108,fat:24,tags:["高蛋白","普通"],suitableFor:"适合想吃一锅焖饭、需要高能量的人。"},
+      {id:"l18",name:"红烧排骨米饭套餐",mealType:"lunch",description:"经典家常红烧排骨，配米饭和青菜最稳。",ingredients:["排骨","米饭","小青菜","冰糖","姜片"],steps:["排骨焯水。","炒糖色后加入排骨炖煮。","配米饭和焯青菜。"],time:65,difficulty:"中等",calories:900,protein:42,carbs:96,fat:38,tags:["普通","高蛋白"],suitableFor:"适合增重、想吃家常硬菜的人。"},
+      {id:"l19",name:"番茄鸡蛋肥牛面",mealType:"lunch",description:"酸甜汤底配肥牛和面条，开胃又补能量。",ingredients:["面条","番茄","鸡蛋","肥牛卷","青菜"],steps:["番茄炒出汁加水。","加入面条和青菜煮熟。","放肥牛和炒蛋。"],time:25,difficulty:"简单",calories:780,protein:38,carbs:92,fat:28,tags:["普通","高蛋白"],suitableFor:"适合胃口一般但需要吃够热量的人。"},
+      {id:"l20",name:"鱼香肉丝盖浇饭",mealType:"lunch",description:"酸甜咸香很下饭，米饭会不知不觉多吃一点。",ingredients:["猪里脊","木耳","胡萝卜","青椒","米饭"],steps:["肉丝腌制后滑炒。","蔬菜切丝快炒。","加入鱼香汁收浓，盖在米饭上。"],time:32,difficulty:"中等",calories:760,protein:36,carbs:98,fat:24,tags:["普通","高蛋白"],suitableFor:"适合想吃下饭菜、增重期午餐。"},
+      {id:"l21",name:"黄焖鸡米饭",mealType:"lunch",description:"鸡肉、香菇和土豆一起焖，汤汁拌饭特别香。",ingredients:["鸡腿肉","香菇","土豆","青椒","米饭"],steps:["鸡腿肉炒香。","加入香菇和土豆焖熟。","放青椒收汁，配米饭。"],time:42,difficulty:"中等",calories:820,protein:44,carbs:94,fat:28,tags:["高蛋白","普通"],suitableFor:"适合想吃热乎盖饭、需要增重的人。"},
+      {id:"l22",name:"葱爆羊肉拌饭",mealType:"lunch",description:"葱香和羊肉香很足，适合冷天补能量。",ingredients:["羊肉片","大葱","米饭","洋葱","孜然"],steps:["羊肉片快速滑炒。","加入大葱和洋葱爆香。","撒孜然后盖在米饭上。"],time:22,difficulty:"简单",calories:800,protein:40,carbs:82,fat:34,tags:["高蛋白","普通"],suitableFor:"适合怕冷、午餐想吃得有力量的人。"},
+      {id:"l23",name:"虾仁滑蛋盖饭",mealType:"lunch",description:"滑蛋嫩嫩的，虾仁鲜甜，拌饭很舒服。",ingredients:["虾仁","鸡蛋","米饭","小葱","牛奶"],steps:["虾仁煎熟。","鸡蛋加牛奶打散小火炒成滑蛋。","与虾仁一起盖在米饭上。"],time:18,difficulty:"简单",calories:690,protein:36,carbs:78,fat:24,tags:["高蛋白","普通"],suitableFor:"适合想吃温柔高蛋白午餐的人。"},
+      {id:"l24",name:"麻酱肥牛拌宽粉",mealType:"lunch",description:"麻酱浓香，宽粉软糯，肥牛提供足够蛋白。",ingredients:["宽粉","肥牛卷","芝麻酱","黄瓜","花生碎"],steps:["宽粉煮熟。","肥牛烫熟。","芝麻酱调汁，与宽粉肥牛拌匀。"],time:24,difficulty:"简单",calories:850,protein:38,carbs:92,fat:36,tags:["普通","高蛋白"],suitableFor:"适合增重期、想吃香浓拌粉的人。"},
+      {id:"l25",name:"咖喱土豆鸡饭",mealType:"lunch",description:"温和咖喱配土豆鸡肉，很下饭也很省心。",ingredients:["鸡腿肉","土豆","胡萝卜","咖喱块","米饭"],steps:["鸡腿肉和蔬菜炒香。","加水和咖喱块炖浓。","浇在米饭上。"],time:38,difficulty:"简单",calories:840,protein:40,carbs:106,fat:26,tags:["高蛋白","普通"],suitableFor:"适合需要稳定补热量、喜欢浓郁口味的人。"},
+      {id:"l26",name:"梅菜扣肉饭",mealType:"lunch",description:"梅菜香气浓，扣肉软糯，是很中式的满足感。",ingredients:["五花肉","梅菜","米饭","小青菜","姜片"],steps:["五花肉煮后切片。","与梅菜调味蒸透。","配米饭和青菜。"],time:90,difficulty:"稍难",calories:980,protein:32,carbs:88,fat:56,tags:["普通"],suitableFor:"适合偶尔想吃高热量家常硬菜的人。"},
+      {id:"l27",name:"肉末茄子盖饭",mealType:"lunch",description:"茄子软糯入味，肉末汤汁很适合拌饭。",ingredients:["茄子","猪肉末","米饭","蒜末","青椒"],steps:["茄子煎软。","肉末和蒜末炒香。","加入茄子焖入味后盖饭。"],time:30,difficulty:"中等",calories:760,protein:30,carbs:92,fat:30,tags:["普通"],suitableFor:"适合喜欢家常下饭菜、需要吃够主食的人。"},
+      {id:"l28",name:"莲藕花生排骨汤饭",mealType:"lunch",description:"排骨汤鲜，莲藕花生软糯，配饭很滋养。",ingredients:["排骨","莲藕","花生","米饭","姜片"],steps:["排骨焯水。","与莲藕、花生炖汤。","搭配米饭食用。"],time:80,difficulty:"中等",calories:820,protein:38,carbs:86,fat:34,tags:["普通","高蛋白"],suitableFor:"适合想吃汤饭、增重同时照顾胃口的人。"},
+      {id:"l29",name:"鸡蛋午餐肉炒饭",mealType:"lunch",description:"简单快乐的一盘炒饭，热量和蛋白都很实在。",ingredients:["米饭","鸡蛋","午餐肉","玉米粒","青豆"],steps:["鸡蛋炒散。","午餐肉煎香。","加入米饭、玉米和青豆翻炒。"],time:18,difficulty:"简单",calories:820,protein:32,carbs:96,fat:32,tags:["普通","高蛋白"],suitableFor:"适合忙碌午餐、想快速补能量的人。"},
+      {id:"l30",name:"红烧带鱼配米饭",mealType:"lunch",description:"带鱼鲜香入味，配白米饭很有家的感觉。",ingredients:["带鱼","米饭","姜葱","生抽","青菜"],steps:["带鱼煎至两面金黄。","加入姜葱和调味料焖煮。","配米饭和青菜。"],time:35,difficulty:"中等",calories:760,protein:42,carbs:80,fat:30,tags:["高蛋白","普通"],suitableFor:"适合想吃鱼类中餐、需要优质蛋白的人。"},
+      {id:"l31",name:"香菇滑鸡煲仔饭",mealType:"lunch",description:"米饭锅巴香，滑鸡和香菇的汁水特别诱人。",ingredients:["鸡腿肉","香菇","大米","青菜","腊肠"],steps:["大米入砂锅煮至半熟。","铺上腌好的鸡肉、香菇和腊肠。","焖熟后放青菜。"],time:55,difficulty:"稍难",calories:900,protein:46,carbs:108,fat:30,tags:["高蛋白","普通"],suitableFor:"适合周末午餐、想吃香喷喷煲仔饭的人。"},
+      {id:"l32",name:"豆角焖面加鸡蛋",mealType:"lunch",description:"面条吸满豆角肉香，再加鸡蛋更满足。",ingredients:["面条","豆角","五花肉","鸡蛋","蒜末"],steps:["五花肉和豆角炒香。","加水铺面条焖熟。","配煎蛋食用。"],time:35,difficulty:"中等",calories:860,protein:34,carbs:110,fat:30,tags:["普通"],suitableFor:"适合爱吃面食、增重期想吃家常焖面的人。"},
+      {id:"l33",name:"红烧狮子头饭",mealType:"lunch",description:"肉丸软嫩多汁，配米饭很有满足感。",ingredients:["猪肉馅","鸡蛋","荸荠","米饭","青菜"],steps:["肉馅加入鸡蛋和荸荠搅打。","团成丸子煎定型。","红烧焖熟后配米饭。"],time:60,difficulty:"稍难",calories:880,protein:38,carbs:84,fat:42,tags:["普通","高蛋白"],suitableFor:"适合想吃传统中餐、需要更高热量的人。"},
+      {id:"l34",name:"牛肉粉丝砂锅",mealType:"lunch",description:"砂锅热乎，牛肉和粉丝很搭，汤也很香。",ingredients:["牛肉片","粉丝","白菜","豆腐泡","香菜"],steps:["砂锅中煮白菜和豆腐泡。","加入粉丝煮软。","放牛肉片烫熟，撒香菜。"],time:28,difficulty:"简单",calories:680,protein:38,carbs:76,fat:22,tags:["高蛋白","普通"],suitableFor:"适合想吃汤粉、午餐需要暖胃的人。"},
+      {id:"d16",name:"砂锅排骨土豆粉",mealType:"dinner",description:"热气腾腾的一锅，排骨和土豆粉都很顶饱。",ingredients:["排骨","土豆粉","白菜","豆腐皮","姜片"],steps:["排骨炖出汤底。","加入白菜和豆腐皮。","最后放土豆粉煮软。"],time:60,difficulty:"中等",calories:780,protein:38,carbs:82,fat:32,tags:["普通","高蛋白"],suitableFor:"适合晚餐想吃热汤粉、增重但不想太干的人。"},
+      {id:"d17",name:"番茄土豆牛肉煲",mealType:"dinner",description:"酸甜番茄和软烂牛肉，晚餐吃很安心。",ingredients:["牛肉块","番茄","土豆","洋葱","胡萝卜"],steps:["牛肉焯水后炖软。","加入番茄、土豆和胡萝卜。","炖至汤汁浓厚。"],time:70,difficulty:"中等",calories:760,protein:44,carbs:68,fat:32,tags:["高蛋白","普通"],suitableFor:"适合想吃暖煲、需要蛋白和热量的人。"},
+      {id:"d18",name:"葱油鸡腿饭",mealType:"dinner",description:"鸡腿嫩，葱油香，配饭一点都不委屈。",ingredients:["鸡腿肉","米饭","小葱","姜末","青菜"],steps:["鸡腿蒸熟或煎熟。","小葱和姜末浇热油成葱油。","鸡腿切块配米饭青菜。"],time:35,difficulty:"简单",calories:760,protein:44,carbs:78,fat:28,tags:["高蛋白","普通"],suitableFor:"适合晚餐想吃香但不复杂的人。"},
+      {id:"d19",name:"虾仁豆腐蒸蛋配饭",mealType:"dinner",description:"蒸蛋嫩滑，虾仁和豆腐让蛋白质更足。",ingredients:["鸡蛋","虾仁","嫩豆腐","米饭","小葱"],steps:["鸡蛋加水打散过滤。","放入豆腐和虾仁。","蒸熟后淋少量生抽，配米饭。"],time:24,difficulty:"简单",calories:560,protein:36,carbs:66,fat:16,tags:["高蛋白","普通"],suitableFor:"适合想吃温柔晚餐、胃口不大但要吃够的人。"},
+      {id:"d20",name:"花生猪蹄汤面",mealType:"dinner",description:"花生猪蹄汤浓厚，面条吸汤后很满足。",ingredients:["猪蹄","花生","面条","青菜","姜片"],steps:["猪蹄焯水后与花生炖软。","另煮面条和青菜。","浇入猪蹄汤和肉。"],time:95,difficulty:"稍难",calories:980,protein:42,carbs:88,fat:52,tags:["普通","高蛋白"],suitableFor:"适合增重期、偶尔想吃浓汤面的人。"},
+      {id:"d21",name:"家常豆腐烧肉",mealType:"dinner",description:"豆腐吸满肉汁，配饭特别香。",ingredients:["北豆腐","五花肉","青椒","木耳","蒜末"],steps:["豆腐煎至两面金黄。","五花肉煸香。","加入豆腐和配菜烧入味。"],time:34,difficulty:"中等",calories:720,protein:34,carbs:32,fat:50,tags:["普通","高蛋白"],suitableFor:"适合想吃家常下饭菜、晚餐需要更满足的人。"},
+      {id:"d22",name:"酸菜鱼片粉丝煲",mealType:"dinner",description:"酸香开胃，鱼片嫩，粉丝吸汤很舒服。",ingredients:["鱼片","酸菜","粉丝","豆芽","葱姜"],steps:["酸菜炒香加水煮汤。","加入粉丝和豆芽。","放鱼片煮熟。"],time:32,difficulty:"中等",calories:650,protein:40,carbs:62,fat:24,tags:["高蛋白","普通"],suitableFor:"适合想吃酸香热煲、胃口需要打开的人。"},
+      {id:"d23",name:"腊味双拼煲仔饭",mealType:"dinner",description:"腊肠腊肉香气很足，锅巴也很快乐。",ingredients:["大米","腊肠","腊肉","青菜","鸡蛋"],steps:["砂锅煮米饭至半熟。","铺腊肠腊肉继续焖。","打入鸡蛋，配青菜。"],time:48,difficulty:"中等",calories:920,protein:32,carbs:108,fat:40,tags:["普通"],suitableFor:"适合需要高热量晚餐、喜欢广式煲仔饭的人。"},
+      {id:"d24",name:"香菇肉末蒸豆腐配饭",mealType:"dinner",description:"软嫩豆腐配香菇肉末，温柔又下饭。",ingredients:["嫩豆腐","猪肉末","香菇","米饭","小葱"],steps:["香菇肉末炒香调味。","铺在嫩豆腐上蒸熟。","撒葱花，搭配米饭。"],time:25,difficulty:"简单",calories:620,protein:32,carbs:70,fat:22,tags:["普通","高蛋白"],suitableFor:"适合晚餐想吃软嫩口感、又要补主食的人。"},
+      {id:"d25",name:"栗子红烧鸡翅",mealType:"dinner",description:"鸡翅和栗子一起烧，甜咸香浓，很适合拌饭。",ingredients:["鸡翅","栗子","米饭","姜片","冰糖"],steps:["鸡翅煎至上色。","加入栗子和调味料红烧。","收汁后配米饭。"],time:45,difficulty:"中等",calories:820,protein:40,carbs:76,fat:40,tags:["普通","高蛋白"],suitableFor:"适合想吃香甜红烧味、增重期晚餐。"},
+      {id:"d26",name:"萝卜牛杂汤粉",mealType:"dinner",description:"萝卜清甜，牛杂香，汤粉吃起来很暖。",ingredients:["牛杂","白萝卜","米粉","香菜","姜片"],steps:["牛杂处理后炖软。","加入白萝卜煮透。","米粉烫熟后浇汤。"],time:70,difficulty:"稍难",calories:760,protein:42,carbs:80,fat:28,tags:["高蛋白","普通"],suitableFor:"适合喜欢汤粉、晚上想吃热乎的人。"},
+      {id:"d27",name:"肉末粉条白菜煲",mealType:"dinner",description:"粉条吸满肉香，白菜软甜，是很家常的一锅。",ingredients:["粉条","猪肉末","白菜","豆腐泡","蒜末"],steps:["肉末和蒜末炒香。","加入白菜和豆腐泡。","放粉条焖至入味。"],time:30,difficulty:"简单",calories:680,protein:26,carbs:82,fat:28,tags:["普通"],suitableFor:"适合想吃家常煲菜、晚餐需要碳水的人。"},
+      {id:"d28",name:"咸蛋黄南瓜鸡肉饭",mealType:"dinner",description:"咸蛋黄沙沙的，南瓜甜甜的，鸡肉让它更完整。",ingredients:["鸡腿肉","南瓜","咸蛋黄","米饭","青豆"],steps:["南瓜蒸熟切块。","咸蛋黄炒出沙。","加入鸡肉、南瓜和米饭拌炒。"],time:30,difficulty:"中等",calories:790,protein:36,carbs:92,fat:30,tags:["普通","高蛋白"],suitableFor:"适合喜欢咸香甜口、想吃高能量晚餐的人。"},
+      {id:"d29",name:"芝麻酱鸡丝凉皮",mealType:"dinner",description:"麻酱香浓，鸡丝补蛋白，凉皮很有满足感。",ingredients:["凉皮","鸡胸肉","黄瓜","芝麻酱","花生碎"],steps:["鸡胸肉煮熟撕丝。","凉皮和黄瓜切好。","拌入芝麻酱汁和花生碎。"],time:22,difficulty:"简单",calories:720,protein:34,carbs:82,fat:28,tags:["普通","高蛋白"],suitableFor:"适合夏天晚餐、想吃拌食又要补能量的人。"},
+      {id:"d30",name:"腐竹红烧肉煲",mealType:"dinner",description:"腐竹吸汁，红烧肉软糯，配饭很香。",ingredients:["五花肉","腐竹","鸡蛋","米饭","姜片"],steps:["五花肉煸香后红烧。","加入泡软腐竹和熟鸡蛋。","焖至入味后配米饭。"],time:75,difficulty:"中等",calories:960,protein:38,carbs:72,fat:58,tags:["普通"],suitableFor:"适合增重期、想吃浓郁中式晚餐的人。"},
+      {id:"d31",name:"菌菇鸡汤面",mealType:"dinner",description:"鸡汤鲜，菌菇香，面条热乎很好入口。",ingredients:["鸡腿","面条","香菇","蟹味菇","青菜"],steps:["鸡腿炖出汤底。","加入菌菇煮出鲜味。","下面条和青菜煮熟。"],time:55,difficulty:"中等",calories:700,protein:40,carbs:82,fat:22,tags:["高蛋白","普通"],suitableFor:"适合晚餐想吃汤面、胃口软软的人。"},
+      {id:"d32",name:"黑椒牛肉土豆泥饭",mealType:"dinner",description:"土豆泥绵密，黑椒牛肉香，适合把热量吃够。",ingredients:["牛肉粒","土豆","米饭","洋葱","黑胡椒"],steps:["土豆蒸熟压泥。","牛肉粒和洋葱黑椒炒香。","与米饭和土豆泥装盘。"],time:35,difficulty:"中等",calories:840,protein:42,carbs:98,fat:30,tags:["高蛋白","普通"],suitableFor:"适合运动后或增重期晚餐。"},
+      {id:"d33",name:"小兔兔胡萝卜鸡肉炖饭",mealType:"dinner",description:"胡萝卜和鸡肉炖得软软的，像小兔兔也会喜欢的一碗饭。",ingredients:["鸡腿肉","胡萝卜","米饭","玉米粒","豌豆"],steps:["鸡腿肉切丁炒香。","加入胡萝卜、玉米和豌豆炖软。","倒入米饭拌成炖饭。"],time:32,difficulty:"简单",calories:760,protein:38,carbs:96,fat:22,tags:["高蛋白","普通"],suitableFor:"适合喜欢可爱家常饭、需要增重补能量的人。"}
+    ]);
+
+    const mealLabels = {
+      breakfast: "早餐",
+      lunch: "午餐",
+      dinner: "晚餐"
+    };
+
+    const storageKeys = {
+      favorites: "mealSelect:favorites",
+      todayPlan: "mealSelect:todayPlan"
+    };
+
+    const recipePageSize = 18;
+
+    const state = {
+      filters: {
+        search: "",
+        mealType: "all",
+        preference: "all",
+        difficulty: "all",
+        time: "all"
+      },
+      care: {
+        mood: "any",
+        ingredient: "any",
+        flavor: "any"
+      },
+      favorites: new Set(),
+      todayPlan: {
+        breakfast: null,
+        lunch: null,
+        dinner: null,
+        savedDate: null
+      },
+      lastGeneratedSignature: "",
+      activeRecipeId: null,
+      recipeVisibleCount: recipePageSize,
+      filterTimer: null,
+      toastTimer: null
+    };
+
+    const $ = (selector) => document.querySelector(selector);
+    const recipeSearchText = new Map();
+
+    recipes.forEach((recipe) => {
+      recipeSearchText.set(recipe.id, [
+        recipe.name,
+        recipe.description,
+        recipe.ingredients.join(" "),
+        recipe.tags.join(" ")
+      ].join(" ").toLowerCase());
+    });
+
+    function debounce(fn, delay = 240) {
+      return (...args) => {
+        clearTimeout(state.filterTimer);
+        state.filterTimer = setTimeout(() => fn(...args), delay);
+      };
+    }
+
+    function htmlToElement(html) {
+      const template = document.createElement("template");
+      template.innerHTML = html.trim();
+      return template.content.firstElementChild;
+    }
+
+    const elements = {
+      todayText: $("#todayText"),
+      dailyGrid: $("#dailyGrid"),
+      nutritionSummary: $("#nutritionSummary"),
+      generateBtn: $("#generateBtn"),
+      savePlanBtn: $("#savePlanBtn"),
+      clearPlanBtn: $("#clearPlanBtn"),
+      planStatus: $("#planStatus"),
+      openRecipeLibraryBtn: $("#openRecipeLibraryBtn"),
+      recipeLibraryModal: $("#recipeLibrarySection"),
+      closeRecipeLibraryBtn: $("#closeRecipeLibraryBtn"),
+      recipeGrid: $("#recipeGrid"),
+      loadMoreRecipesBtn: $("#loadMoreRecipesBtn"),
+      favoriteList: $("#favoriteList"),
+      resultCount: $("#resultCount"),
+      searchInput: $("#searchInput"),
+      moodSelect: $("#moodSelect"),
+      ingredientSelect: $("#ingredientSelect"),
+      flavorSelect: $("#flavorSelect"),
+      mealFilter: $("#mealFilter"),
+      preferenceFilter: $("#preferenceFilter"),
+      difficultyFilter: $("#difficultyFilter"),
+      timeFilter: $("#timeFilter"),
+      resetFiltersBtn: $("#resetFiltersBtn"),
+      modal: $("#recipeModal"),
+      modalMeal: $("#modalMeal"),
+      modalTitle: $("#modalTitle"),
+      modalBody: $("#modalBody"),
+      closeModalBtn: $("#closeModalBtn"),
+      careModal: $("#careModal"),
+      closeCareModalBtn: $("#closeCareModalBtn"),
+      toast: $("#toast")
+    };
+
+    function safeRead(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (error) {
+        console.warn("localStorage read failed:", error);
+        return fallback;
+      }
+    }
+
+    function safeWrite(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+        return true;
+      } catch (error) {
+        console.warn("localStorage write failed:", error);
+        showToast("浏览器存储不可用，暂时无法保存");
+        return false;
+      }
+    }
+
+    function getTodayKey() {
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = String(now.getMonth() + 1).padStart(2, "0");
+      const day = String(now.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    }
+
+    function formatToday() {
+      const formatter = new Intl.DateTimeFormat("zh-CN", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+        weekday: "long"
+      });
+      return formatter.format(new Date());
+    }
+
+    function recipeById(id) {
+      return recipes.find((recipe) => recipe.id === id) || null;
+    }
+
+    function getRecipeImageData(id) {
+      if (!recipeById(id)) return null;
+      return `assets/recipes/items/${id}.png`;
+    }
+
+    function recipeImageHTML(recipe) {
+      const imageSrc = getRecipeImageData(recipe.id);
+      if (!imageSrc) return "";
+      const style = `background-image:url('${imageSrc}');`;
+      return `<div class="recipe-hero-image" role="img" aria-label="${escapeHTML(recipe.name)}的菜谱图片" style="${style}"></div>`;
+    }
+
+    function escapeHTML(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function getPlanRecipes() {
+      return ["breakfast", "lunch", "dinner"].map((mealType) => recipeById(state.todayPlan[mealType]));
+    }
+
+    function calculateNutrition(recipeList) {
+      return recipeList.reduce((total, recipe) => {
+        if (!recipe) return total;
+        total.calories += recipe.calories;
+        total.protein += recipe.protein;
+        total.carbs += recipe.carbs;
+        total.fat += recipe.fat;
+        return total;
+      }, { calories: 0, protein: 0, carbs: 0, fat: 0 });
+    }
+
+    function renderNutrition() {
+      if (!elements.nutritionSummary) return;
+      const nutrition = calculateNutrition(getPlanRecipes());
+      const items = [
+        ["总热量", `${nutrition.calories}`, "kcal"],
+        ["蛋白质", `${nutrition.protein}`, "g"],
+        ["碳水", `${nutrition.carbs}`, "g"],
+        ["脂肪", `${nutrition.fat}`, "g"]
+      ];
+      elements.nutritionSummary.innerHTML = items.map(([label, value, unit]) => `
+        <div class="nutrition-item">
+          <span>${label}</span>
+          <strong>${value}</strong> ${unit}
+        </div>
+      `).join("");
+    }
+
+    function recipeCardHTML(recipe, compact = false) {
+      const isFavorite = state.favorites.has(recipe.id);
+      const tags = recipe.tags.map((tag) => `<span class="tag">${escapeHTML(tag)}</span>`).join("");
+      return `
+        <article class="recipe-card${compact ? " compact" : ""}" data-recipe-id="${recipe.id}">
+          <span class="meal-badge">${mealLabels[recipe.mealType]}</span>
+          <h4>${escapeHTML(recipe.name)}</h4>
+          <p>${escapeHTML(recipe.description)}</p>
+          ${compact ? "" : `<div class="ingredients">主要食材：${recipe.ingredients.map(escapeHTML).join("、")}</div>`}
+          <div class="meta-row main-meta-row">
+            <span class="meta-chip">⏱ ${recipe.time} 分钟</span>
+            <span class="meta-chip">难度 ${recipe.difficulty}</span>
+            <span class="meta-chip">${recipe.calories} kcal</span>
+          </div>
+          <div class="meta-row nutrition-row">
+            <span class="meta-chip">蛋白 ${recipe.protein}g</span>
+            <span class="meta-chip">碳水 ${recipe.carbs}g</span>
+            <span class="meta-chip">脂肪 ${recipe.fat}g</span>
+          </div>
+          <div class="meta-row tag-row">${tags}</div>
+          <div class="card-actions">
+            <button class="btn" type="button" data-action="details" data-id="${recipe.id}">看看怎么做</button>
+            <button class="icon-btn ${isFavorite ? "active" : ""}" type="button" data-action="favorite" data-id="${recipe.id}" aria-label="${isFavorite ? "先不收藏" : "收进喜欢"}">${isFavorite ? "♥" : "♡"}</button>
+          </div>
+        </article>
+      `;
+    }
+
+    function dailyCardHTML(mealType) {
+      const recipe = recipeById(state.todayPlan[mealType]);
+      if (!recipe) {
+        return `
+          <article class="daily-card" data-meal="${mealType}">
+            <span class="meal-badge">${mealLabels[mealType]}</span>
+            <h4>等你告诉我今天想怎么吃</h4>
+            <p>选好今天的心情、食材和味道，我就把适合你的${mealLabels[mealType]}轻轻放在这里。</p>
+            <div class="meta-row">
+              <span class="meta-chip">先不着急，慢慢选</span>
+            </div>
+          </article>
+        `;
+      }
+      const isFavorite = state.favorites.has(recipe.id);
+      return `
+        <article class="daily-card" data-meal="${mealType}">
+          <span class="meal-badge">${mealLabels[mealType]}</span>
+          <h4>${escapeHTML(recipe.name)}</h4>
+          <p>${escapeHTML(recipe.description)}</p>
+          <div class="meta-row">
+            <span class="meta-chip">⏱ ${recipe.time} 分钟</span>
+            <span class="meta-chip">${recipe.difficulty}</span>
+            <span class="meta-chip">${recipe.calories} kcal</span>
+          </div>
+          <div class="meta-row">
+            ${recipe.tags.slice(0, 3).map((tag) => `<span class="tag">${escapeHTML(tag)}</span>`).join("")}
+          </div>
+          <div class="card-actions">
+            <button class="btn" type="button" data-action="details" data-id="${recipe.id}">看看怎么做</button>
+            <button class="icon-btn ${isFavorite ? "active" : ""}" type="button" data-action="favorite" data-id="${recipe.id}" aria-label="${isFavorite ? "先不收藏" : "收进喜欢"}">${isFavorite ? "♥" : "♡"}</button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderDailyPlan(animate = false) {
+      if (!elements.dailyGrid) return;
+      const fragment = document.createDocumentFragment();
+      ["breakfast", "lunch", "dinner"].forEach((mealType) => {
+        fragment.appendChild(htmlToElement(dailyCardHTML(mealType)));
+      });
+      elements.dailyGrid.replaceChildren(fragment);
+      if (animate) {
+        elements.dailyGrid.querySelectorAll(".daily-card").forEach((card, index) => {
+          setTimeout(() => card.classList.add("is-updating"), index * 80);
+          setTimeout(() => card.classList.remove("is-updating"), 760 + index * 80);
+        });
+      }
+      renderNutrition();
+      renderPlanStatus();
+    }
+
+    function renderPlanStatus() {
+      if (!elements.planStatus) return;
+      const hasPlan = ["breakfast", "lunch", "dinner"].every((mealType) => state.todayPlan[mealType]);
+      const isSavedToday = hasPlan && state.todayPlan.savedDate === getTodayKey();
+      elements.planStatus.textContent = isSavedToday ? "已经替你记住今天" : hasPlan ? "这份还没有保存哦" : "今天还没有被好好安排";
+    }
+
+    function getFilteredRecipes() {
+      const keyword = state.filters.search.trim().toLowerCase();
+      return recipes.filter((recipe) => {
+        const matchMeal = state.filters.mealType === "all" || recipe.mealType === state.filters.mealType;
+        const matchPreference = state.filters.preference === "all" || recipe.tags.includes(state.filters.preference);
+        const matchDifficulty = state.filters.difficulty === "all" || recipe.difficulty === state.filters.difficulty;
+        const matchTime = state.filters.time === "all" || recipe.time <= Number(state.filters.time);
+        const haystack = recipeSearchText.get(recipe.id) || "";
+        const matchKeyword = !keyword || haystack.includes(keyword);
+        return matchMeal && matchPreference && matchDifficulty && matchTime && matchKeyword;
+      });
+    }
+
+    function renderRecipeList() {
+      if (!elements.recipeGrid) return;
+      const filtered = getFilteredRecipes();
+      const visibleCount = Math.min(state.recipeVisibleCount, filtered.length);
+      const visibleRecipes = filtered.slice(0, visibleCount);
+      if (elements.resultCount) {
+        elements.resultCount.textContent = filtered.length > visibleCount
+          ? `已显示 ${visibleCount} / 共 ${filtered.length} 个食谱`
+          : `共 ${filtered.length} 个食谱`;
+      }
+      if (elements.loadMoreRecipesBtn) {
+        elements.loadMoreRecipesBtn.hidden = visibleCount >= filtered.length;
+      }
+      if (filtered.length === 0) {
+        elements.recipeGrid.replaceChildren(htmlToElement(`
+          <div class="empty-state">
+            <strong>暂时没找到刚刚好的食谱</strong>
+            <span>没关系，换个关键词或放宽一点条件，我再陪你慢慢找。</span>
+          </div>
+        `));
+        return;
+      }
+      const fragment = document.createDocumentFragment();
+      visibleRecipes.forEach((recipe, index) => {
+        const card = htmlToElement(recipeCardHTML(recipe, true));
+        if (index < 8) card.classList.add("is-entering");
+        fragment.appendChild(card);
+      });
+      elements.recipeGrid.replaceChildren(fragment);
+    }
+
+    function renderFavoritesLegacy() {
+      if (!elements.favoriteList) return;
+      const favoriteRecipes = [...state.favorites].map(recipeById).filter(Boolean);
+      if (favoriteRecipes.length === 0) {
+        elements.favoriteList.innerHTML = `
+          <div class="empty-state">
+            <strong>这里还在等第一个喜欢</strong>
+            <span>看到让你心动的一餐，点一下爱心，我就替你好好收着。</span>
+          </div>
+        `;
+        return;
+      }
+      elements.favoriteList.innerHTML = favoriteRecipes.map((recipe) => `
+        <div class="favorite-mini">
+          <div>
+            <strong>${escapeHTML(recipe.name)}</strong>
+            <span>${mealLabels[recipe.mealType]} · ${recipe.calories} kcal · ${recipe.time} 分钟</span>
+          </div>
+          <button class="icon-btn active" type="button" data-action="favorite" data-id="${recipe.id}" aria-label="先不收藏">♥</button>
+        </div>
+      `).join("");
+    }
+
+    function syncAllViews(options = {}) {
+      renderDailyPlan(Boolean(options.animatePlan));
+      if (!elements.recipeLibraryModal?.hidden) {
+        renderRecipeList();
+      }
+      renderFavoritesClean();
+    }
+
+    function renderFavoritesOptimized() {
+      if (!elements.favoriteList) return;
+      const favoriteRecipes = [...state.favorites].map(recipeById).filter(Boolean);
+      if (favoriteRecipes.length === 0) {
+        elements.favoriteList.replaceChildren(htmlToElement(`
+          <div class="empty-state">
+            <strong>杩欓噷杩樺湪绛夌涓€涓枩娆?/strong>
+            <span>鐪嬪埌璁╀綘蹇冨姩鐨勪竴椁愶紝鐐逛竴涓嬬埍蹇冿紝鎴戝氨鏇夸綘濂藉ソ鏀剁潃銆?/span>
+          </div>
+        `));
+        return;
+      }
+      const fragment = document.createDocumentFragment();
+      favoriteRecipes.forEach((recipe) => {
+        fragment.appendChild(htmlToElement(`
+          <div class="favorite-mini">
+            <div>
+              <strong>${escapeHTML(recipe.name)}</strong>
+              <span>${mealLabels[recipe.mealType]} 路 ${recipe.calories} kcal 路 ${recipe.time} 鍒嗛挓</span>
+            </div>
+            <button class="icon-btn active" type="button" data-action="favorite" data-id="${recipe.id}" aria-label="鍏堜笉鏀惰棌">鈾?/button>
+          </div>
+        `));
+      });
+      elements.favoriteList.replaceChildren(fragment);
+    }
+
+    function renderFavoritesClean() {
+      if (!elements.favoriteList) return;
+      const favoriteRecipes = [...state.favorites].map(recipeById).filter(Boolean);
+      if (favoriteRecipes.length === 0) {
+        elements.favoriteList.replaceChildren(htmlToElement(`
+          <div class="empty-state">
+            <strong>这里还在等第一个喜欢</strong>
+            <span>看到让你心动的一餐，点一下爱心，我就替你好好收着。</span>
+          </div>
+        `));
+        return;
+      }
+      const fragment = document.createDocumentFragment();
+      favoriteRecipes.forEach((recipe) => {
+        fragment.appendChild(htmlToElement(`
+          <div class="favorite-mini">
+            <div>
+              <strong>${escapeHTML(recipe.name)}</strong>
+              <span>${mealLabels[recipe.mealType]} · ${recipe.calories} kcal · ${recipe.time} 分钟</span>
+            </div>
+            <button class="icon-btn active" type="button" data-action="favorite" data-id="${recipe.id}" aria-label="先不收藏">♥</button>
+          </div>
+        `));
+      });
+      elements.favoriteList.replaceChildren(fragment);
+    }
+
+    function syncFavoriteButtons(id) {
+      const isFavorite = state.favorites.has(id);
+      document.querySelectorAll(`[data-action="favorite"][data-id="${CSS.escape(id)}"]`).forEach((button) => {
+        button.classList.toggle("active", isFavorite);
+        button.setAttribute("aria-label", isFavorite ? "鍏堜笉鏀惰棌" : "鏀惰繘鍠滄");
+        if (button.classList.contains("icon-btn")) {
+          button.textContent = isFavorite ? "鈾?" : "鈾?";
+        }
+      });
+    }
+
+    function getCareChoices() {
+      state.care.mood = elements.moodSelect ? elements.moodSelect.value : "any";
+      state.care.ingredient = elements.ingredientSelect ? elements.ingredientSelect.value : "any";
+      state.care.flavor = elements.flavorSelect ? elements.flavorSelect.value : "any";
+      return state.care;
+    }
+
+    function textOfRecipe(recipe) {
+      return [
+        recipe.name,
+        recipe.description,
+        recipe.ingredients.join(" "),
+        recipe.steps.join(" "),
+        recipe.tags.join(" "),
+        recipe.suitableFor
+      ].join(" ");
+    }
+
+    function includesAny(text, words) {
+      return words.some((word) => text.includes(word));
+    }
+
+    function scoreRecipe(recipe, care) {
+      const text = textOfRecipe(recipe);
+      let score = Math.random() * 2;
+
+      if (recipe.calories >= 650) score += 5;
+      if (recipe.calories >= 780) score += 3;
+      if (recipe.protein >= 30) score += 4;
+      if (recipe.carbs >= 65) score += 3;
+      if (includesAny(text, ["米饭", "盖饭", "焖饭", "煲仔饭", "粥", "粉", "面", "馄饨", "红烧", "砂锅", "家常", "排骨", "鸡腿", "牛肉"])) score += 5;
+
+      if (care.ingredient !== "any") {
+        const ingredientMap = {
+          chicken: ["鸡", "鸡胸", "鸡腿", "鸡蛋", "蛋"],
+          beef: ["牛肉", "牛柳", "肥牛"],
+          seafood: ["虾", "虾仁", "鱼", "三文鱼", "鲈鱼", "海鲜"],
+          tofu: ["豆腐", "豆浆", "豆类", "鹰嘴豆"],
+          vegetable: ["蔬菜", "青菜", "生菜", "西兰花", "菠菜", "丝瓜", "冬瓜", "芦笋", "彩椒"],
+          grain: ["米饭", "糙米", "杂粮", "燕麦", "小米", "面", "米粉", "乌冬", "吐司", "全麦"]
+        };
+        if (includesAny(text, ingredientMap[care.ingredient] || [])) score += 9;
+      }
+
+      if (care.flavor !== "any") {
+        const flavorMap = {
+          light: ["清淡", "清爽", "鲜", "低脂", "蒸", "焯"],
+          fresh: ["柠檬", "番茄", "酸", "草莓", "蓝莓", "苹果", "清新"],
+          savory: ["黑椒", "蒜香", "照烧", "咖喱", "下饭", "香煎", "咸香"],
+          sweet: ["香蕉", "苹果", "草莓", "红枣", "南瓜", "紫薯", "蜂蜜", "甜"],
+          spicy: ["辣", "麻婆", "花椒", "酸辣", "椒香", "豆瓣酱"],
+          soup: ["汤", "粥", "煲", "锅", "热乎", "暖胃", "米糊"]
+        };
+        if (includesAny(text, flavorMap[care.flavor] || [])) score += 8;
+      }
+
+      if (care.mood === "tired") {
+        if (recipe.time <= 30) score += 5;
+        if (includesAny(text, ["汤", "粥", "煲", "热乎", "暖胃", "米糊"])) score += 6;
+        if (recipe.difficulty === "简单") score += 3;
+      }
+      if (care.mood === "happy") {
+        if (includesAny(text, ["柠檬", "番茄", "草莓", "蓝莓", "彩蔬", "清新", "鲜甜"])) score += 6;
+        if (recipe.calories >= 360 && recipe.calories <= 650) score += 2;
+      }
+      if (care.mood === "stress") {
+        if (recipe.fat <= 16) score += 5;
+        if (recipe.time <= 30) score += 3;
+        if (recipe.tags.includes("低脂") || recipe.tags.includes("低碳水")) score += 4;
+      }
+      if (care.mood === "workout") {
+        if (recipe.protein >= 30) score += 8;
+        if (recipe.tags.includes("高蛋白")) score += 5;
+      }
+      if (care.mood === "comfort") {
+        if (includesAny(text, ["南瓜", "奶香", "粥", "汤", "焗饭", "小米", "红枣", "软糯", "温柔", "满足"])) score += 8;
+        if (recipe.carbs >= 35) score += 3;
+      }
+      if (care.mood === "missYou") {
+        if (includesAny(text, ["甜", "奶香", "草莓", "红枣", "汤", "粥", "软糯", "温柔", "暖胃"])) score += 8;
+        if (recipe.difficulty === "简单") score += 3;
+      }
+
+      return score;
+    }
+
+    function pickMatchedRecipe(mealType, care, usedIds = new Set()) {
+      const pool = recipes.filter((recipe) => recipe.mealType === mealType && !usedIds.has(recipe.id));
+      if (pool.length === 0) return null;
+      const ranked = pool
+        .map((recipe) => ({ recipe, score: scoreRecipe(recipe, care) }))
+        .sort((a, b) => b.score - a.score);
+      const topCount = Math.min(5, ranked.length);
+      const topPool = ranked.slice(0, topCount);
+      const total = topPool.reduce((sum, item) => sum + item.score, 0);
+      let cursor = Math.random() * total;
+      for (const item of topPool) {
+        cursor -= item.score;
+        if (cursor <= 0) return item.recipe;
+      }
+      return topPool[0].recipe;
+    }
+
+    function generatePlan() {
+      const care = getCareChoices();
+      let nextPlan = null;
+      let signature = "";
+      let attempts = 0;
+      do {
+        const usedIds = new Set();
+        const breakfast = pickMatchedRecipe("breakfast", care, usedIds);
+        if (breakfast) usedIds.add(breakfast.id);
+        const lunch = pickMatchedRecipe("lunch", care, usedIds);
+        if (lunch) usedIds.add(lunch.id);
+        const dinner = pickMatchedRecipe("dinner", care, usedIds);
+        nextPlan = {
+          breakfast: breakfast ? breakfast.id : null,
+          lunch: lunch ? lunch.id : null,
+          dinner: dinner ? dinner.id : null,
+          savedDate: null
+        };
+        signature = [nextPlan.breakfast, nextPlan.lunch, nextPlan.dinner].join("|");
+        attempts += 1;
+      } while (signature === state.lastGeneratedSignature && attempts < 8);
+      state.todayPlan = nextPlan;
+      state.lastGeneratedSignature = signature;
+      renderDailyPlan(true);
+      showToast("今天的三餐已经替你认真想好啦");
+    }
+
+    function savePlan() {
+      const hasPlan = ["breakfast", "lunch", "dinner"].every((mealType) => state.todayPlan[mealType]);
+      if (!hasPlan) {
+        showToast("先告诉我今天想怎么吃，再替你记住");
+        return;
+      }
+      state.todayPlan.savedDate = getTodayKey();
+      if (safeWrite(storageKeys.todayPlan, state.todayPlan)) {
+        renderPlanStatus();
+        showToast("记住啦，今天也要好好吃饭");
+      }
+    }
+
+    function clearPlan() {
+      state.todayPlan = {
+        breakfast: null,
+        lunch: null,
+        dinner: null,
+        savedDate: null
+      };
+      state.lastGeneratedSignature = "";
+      try {
+        localStorage.removeItem(storageKeys.todayPlan);
+      } catch (error) {
+        console.warn("localStorage remove failed:", error);
+      }
+      renderDailyPlan(true);
+      showToast("已经清空，今天可以重新慢慢选");
+    }
+
+    function toggleFavorite(id) {
+      if (!recipeById(id)) return;
+      if (state.favorites.has(id)) {
+        state.favorites.delete(id);
+        showToast("已经先放下这个选择");
+      } else {
+        state.favorites.add(id);
+        showToast("替你收好这个喜欢的味道");
+      }
+      safeWrite(storageKeys.favorites, [...state.favorites]);
+      syncFavoriteButtons(id);
+      renderFavoritesClean();
+      if (state.activeRecipeId === id) {
+        openDetails(id);
+      }
+    }
+
+    function openDetails(id) {
+      const recipe = recipeById(id);
+      if (!recipe || !elements.modal) return;
+      state.activeRecipeId = id;
+      elements.modalMeal.textContent = mealLabels[recipe.mealType];
+      elements.modalTitle.textContent = recipe.name;
+      const isFavorite = state.favorites.has(recipe.id);
+      elements.modalBody.innerHTML = `
+        ${recipeImageHTML(recipe)}
+        <div class="meta-row">
+          <span class="meta-chip">⏱ ${recipe.time} 分钟</span>
+          <span class="meta-chip">难度 ${recipe.difficulty}</span>
+          <span class="meta-chip">${recipe.calories} kcal</span>
+          ${recipe.tags.map((tag) => `<span class="tag">${escapeHTML(tag)}</span>`).join("")}
+        </div>
+        <p style="color:var(--muted);line-height:1.75;margin:0 0 4px;">${escapeHTML(recipe.description)}</p>
+        <div class="modal-section">
+          <h4>食材清单</h4>
+          <ul>${recipe.ingredients.map((item) => `<li>${escapeHTML(item)}</li>`).join("")}</ul>
+        </div>
+        <div class="modal-section">
+          <h4>制作步骤</h4>
+          <ol>${recipe.steps.map((step) => `<li>${escapeHTML(step)}</li>`).join("")}</ol>
+        </div>
+        <div class="modal-section">
+          <h4>营养信息</h4>
+          <div class="nutrition-grid">
+            <div class="nutrition-item"><span>热量</span><strong>${recipe.calories}</strong> kcal</div>
+            <div class="nutrition-item"><span>蛋白质</span><strong>${recipe.protein}</strong> g</div>
+            <div class="nutrition-item"><span>碳水</span><strong>${recipe.carbs}</strong> g</div>
+            <div class="nutrition-item"><span>脂肪</span><strong>${recipe.fat}</strong> g</div>
+          </div>
+        </div>
+        <div class="modal-section">
+          <h4>适合人群</h4>
+          <p style="color:var(--muted);line-height:1.75;margin:0;">${escapeHTML(recipe.suitableFor)}</p>
+        </div>
+        <button class="btn ${isFavorite ? "btn-danger" : "btn-primary"}" type="button" data-action="favorite" data-id="${recipe.id}">
+          ${isFavorite ? "♥ 已收藏，点击取消" : "♡ 收藏这个食谱"}
+        </button>
+      `;
+      elements.modal.classList.add("show");
+      elements.modal.setAttribute("aria-hidden", "false");
+      document.body.classList.add("modal-open");
+      elements.closeModalBtn.focus();
+    }
+
+    function closeDetails() {
+      if (!elements.modal) return;
+      elements.modal.classList.remove("show");
+      elements.modal.setAttribute("aria-hidden", "true");
+      if (!elements.careModal?.classList.contains("show") && !elements.recipeLibraryModal?.classList.contains("show")) {
+        document.body.classList.remove("modal-open");
+      }
+      state.activeRecipeId = null;
+    }
+
+    function openRecipeLibrary() {
+      if (!elements.recipeLibraryModal) return;
+      elements.recipeLibraryModal.hidden = false;
+      elements.recipeLibraryModal.setAttribute("aria-hidden", "false");
+      state.recipeVisibleCount = Math.max(state.recipeVisibleCount, recipePageSize);
+      renderRecipeList();
+      requestAnimationFrame(() => {
+        elements.recipeLibraryModal.classList.add("show");
+      });
+      document.body.classList.add("modal-open");
+      elements.closeRecipeLibraryBtn?.focus();
+    }
+
+    function closeRecipeLibrary() {
+      if (!elements.recipeLibraryModal) return;
+      elements.recipeLibraryModal.classList.remove("show");
+      elements.recipeLibraryModal.setAttribute("aria-hidden", "true");
+      if (!elements.modal?.classList.contains("show") && !elements.careModal?.classList.contains("show")) {
+        document.body.classList.remove("modal-open");
+      }
+      setTimeout(() => {
+        if (!elements.recipeLibraryModal.classList.contains("show")) {
+          elements.recipeLibraryModal.hidden = true;
+        }
+      }, 240);
+      elements.openRecipeLibraryBtn?.focus();
+    }
+
+    function loadMoreRecipes() {
+      state.recipeVisibleCount += recipePageSize;
+      renderRecipeList();
+    }
+
+    function openCareModal() {
+      if (!elements.careModal) return;
+      elements.careModal.classList.add("show");
+      elements.careModal.setAttribute("aria-hidden", "false");
+      document.body.classList.add("modal-open");
+      elements.closeCareModalBtn?.focus();
+    }
+
+    function closeCareModal() {
+      if (!elements.careModal) return;
+      elements.careModal.classList.remove("show");
+      elements.careModal.setAttribute("aria-hidden", "true");
+      if (!elements.modal?.classList.contains("show") && !elements.recipeLibraryModal?.classList.contains("show")) {
+        document.body.classList.remove("modal-open");
+      }
+    }
+
+    function showToast(message) {
+      if (!elements.toast) return;
+      clearTimeout(state.toastTimer);
+      elements.toast.textContent = message;
+      elements.toast.classList.add("show");
+      state.toastTimer = setTimeout(() => {
+        elements.toast.classList.remove("show");
+      }, 1900);
+    }
+
+    function updateFiltersFromInputs() {
+      state.filters.search = elements.searchInput ? elements.searchInput.value : "";
+      state.filters.mealType = elements.mealFilter ? elements.mealFilter.value : "all";
+      state.filters.preference = elements.preferenceFilter ? elements.preferenceFilter.value : "all";
+      state.filters.difficulty = elements.difficultyFilter ? elements.difficultyFilter.value : "all";
+      state.filters.time = elements.timeFilter ? elements.timeFilter.value : "all";
+      state.recipeVisibleCount = recipePageSize;
+      renderRecipeList();
+    }
+
+    const debouncedUpdateFiltersFromInputs = debounce(updateFiltersFromInputs, 240);
+
+    function resetFilters() {
+      state.filters = {
+        search: "",
+        mealType: "all",
+        preference: "all",
+        difficulty: "all",
+        time: "all"
+      };
+      if (elements.searchInput) elements.searchInput.value = "";
+      if (elements.mealFilter) elements.mealFilter.value = "all";
+      if (elements.preferenceFilter) elements.preferenceFilter.value = "all";
+      if (elements.difficultyFilter) elements.difficultyFilter.value = "all";
+      if (elements.timeFilter) elements.timeFilter.value = "all";
+      state.recipeVisibleCount = recipePageSize;
+      renderRecipeList();
+      showToast("筛选放轻松啦，我们重新慢慢挑");
+    }
+
+    function handleActionClick(event) {
+      const button = event.target.closest("[data-action]");
+      if (!button) return;
+      const action = button.dataset.action;
+      const id = button.dataset.id;
+      if (action === "favorite") toggleFavorite(id);
+      if (action === "details") openDetails(id);
+    }
+
+    function bindEvents() {
+      elements.generateBtn?.addEventListener("click", generatePlan);
+      elements.savePlanBtn?.addEventListener("click", savePlan);
+      elements.clearPlanBtn?.addEventListener("click", clearPlan);
+      elements.openRecipeLibraryBtn?.addEventListener("click", openRecipeLibrary);
+      elements.closeRecipeLibraryBtn?.addEventListener("click", closeRecipeLibrary);
+      elements.loadMoreRecipesBtn?.addEventListener("click", loadMoreRecipes);
+      elements.resetFiltersBtn?.addEventListener("click", resetFilters);
+      elements.searchInput?.addEventListener("input", debouncedUpdateFiltersFromInputs);
+      elements.mealFilter?.addEventListener("change", updateFiltersFromInputs);
+      elements.preferenceFilter?.addEventListener("change", updateFiltersFromInputs);
+      elements.difficultyFilter?.addEventListener("change", updateFiltersFromInputs);
+      elements.timeFilter?.addEventListener("change", updateFiltersFromInputs);
+      elements.moodSelect?.addEventListener("change", () => {
+        getCareChoices();
+        if (state.care.mood === "missYou") openCareModal();
+      });
+      elements.ingredientSelect?.addEventListener("change", getCareChoices);
+      elements.flavorSelect?.addEventListener("change", getCareChoices);
+      elements.dailyGrid?.addEventListener("click", handleActionClick);
+      elements.recipeGrid?.addEventListener("click", handleActionClick);
+      elements.favoriteList?.addEventListener("click", handleActionClick);
+      elements.modalBody?.addEventListener("click", handleActionClick);
+      elements.closeModalBtn?.addEventListener("click", closeDetails);
+      elements.modal?.addEventListener("click", (event) => {
+        if (event.target === elements.modal) closeDetails();
+      });
+      elements.recipeLibraryModal?.addEventListener("click", (event) => {
+        if (event.target === elements.recipeLibraryModal) closeRecipeLibrary();
+      });
+      elements.closeCareModalBtn?.addEventListener("click", closeCareModal);
+      elements.careModal?.addEventListener("click", (event) => {
+        if (event.target === elements.careModal) closeCareModal();
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && elements.modal?.classList.contains("show")) {
+          closeDetails();
+          return;
+        }
+        if (event.key === "Escape" && elements.recipeLibraryModal?.classList.contains("show")) {
+          closeRecipeLibrary();
+          return;
+        }
+        if (event.key === "Escape" && elements.careModal?.classList.contains("show")) {
+          closeCareModal();
+        }
+      });
+    }
+
+    function loadState() {
+      const storedFavorites = safeRead(storageKeys.favorites, []);
+      state.favorites = new Set(Array.isArray(storedFavorites) ? storedFavorites.filter(recipeById) : []);
+
+      const storedPlan = safeRead(storageKeys.todayPlan, null);
+      if (storedPlan && typeof storedPlan === "object") {
+        state.todayPlan = {
+          breakfast: recipeById(storedPlan.breakfast) ? storedPlan.breakfast : null,
+          lunch: recipeById(storedPlan.lunch) ? storedPlan.lunch : null,
+          dinner: recipeById(storedPlan.dinner) ? storedPlan.dinner : null,
+          savedDate: storedPlan.savedDate || null
+        };
+        state.lastGeneratedSignature = [state.todayPlan.breakfast, state.todayPlan.lunch, state.todayPlan.dinner].join("|");
+      }
+    }
+
+    function init() {
+      if (elements.todayText) elements.todayText.textContent = formatToday();
+      loadState();
+      bindEvents();
+      syncAllViews();
+    }
+
+    init();
+  </script>
+</body>
+</html>
